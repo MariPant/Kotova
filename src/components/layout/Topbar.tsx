@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useLocation } from 'react-router'
 import { format } from 'date-fns'
 import { Menu } from 'lucide-react'
+import { ResetDemoDataButton } from '@/components/common/ResetDemoDataButton'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { SidebarContent } from './Sidebar'
@@ -37,6 +38,7 @@ export function Topbar() {
         {/* Finnish date format DD.MM.YYYY */}
         <span className="hidden sm:inline">{format(new Date(), 'dd.MM.yyyy')}</span>
         <span className="rounded-full bg-secondary-soft px-2.5 py-1 text-xs font-semibold text-secondary">Demo</span>
+        <ResetDemoDataButton />
       </div>
     </header>
   )

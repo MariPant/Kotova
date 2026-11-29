@@ -45,3 +45,13 @@ manager confirmation.
 All colours/fonts come from `src/styles/brand-tokens.css` (values extracted from kotova.fi) and are mapped to
 Tailwind/shadcn names in `src/index.css` (`bg-primary`, `text-secondary`, `text-muted-foreground`, ...).
 Never use raw HEX values in components. Dates are shown as `dd.MM.yyyy`, times in 24 h, currency EUR.
+
+## Demo data
+
+`src/data/createDemoData(now)` builds the data set relative to the current date: shifts for "today" are today, and
+the main Smart Replacement scenario (Anna Korhonen sick, Pasila Office Center 07:00–12:00, shift `sh-09`) is on the
+next Monday, so the scenario week's workloads are identical on any weekday. The header comment in
+`src/data/employees.ts` maps each employee to the replacement case they demonstrate (eligible, overlap, missing
+skill/cert, travel infeasible, weekly limit, ...). `src/data/demoData.test.ts` guards those invariants — keep it
+passing when editing seed data. Changing the `AppData` shape requires bumping `SCHEMA_VERSION` (old LocalStorage
+data is then ignored).
