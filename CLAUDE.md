@@ -1,0 +1,47 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Kotova Workforce — an independent demo (internship assignment) of a cleaning-operations management app
+inspired by kotova.fi. Not an official Kotova system; all data is fictional. Do not use the real Kotova logo.
+The full brief, brand research and architecture plan live in `docs/`.
+
+The project is built phase by phase (see `docs/phase-1-brand-and-architecture.md`). Stop after each phase for
+the author's review: they must be able to explain every part of the code in an interview, so prefer simple,
+readable code over clever abstractions.
+
+## Commands
+
+- `npm run dev` — Vite dev server
+- `npm run build` — type check (`tsc -b`) + production build
+- `npm run typecheck` — TypeScript only
+- `npm test` — Vitest once; `npm run test:watch` for watch mode
+- Single test file: `npx vitest run src/path/to/file.test.ts`; single test: add `-t "test name"`
+
+Local Node is 20.11, so Vite is pinned to v6 (Vite 7 needs Node 20.19+). The global npm 10.2.4 crashes with
+`Cannot read properties of null (reading 'edgesOut')` when adding packages; use `npx -y npm@10.9 install <pkg>`.
+
+## Architecture
+
+Layers, dependencies point down only:
+
+1. `src/pages`, `src/components` — React UI. `components/ui` are shadcn/ui components (CLI-generated, then
+   brand-tuned); `components/layout/navigation.ts` is the single source for sidebar items and page titles, and
+   routes in `App.tsx` must match it.
+2. `src/store` — Zustand store: holds data, calls services, writes the activity log, persists.
+3. `src/services` — business logic as pure TypeScript functions (no React, no LocalStorage). Settings (cost/km,
+   road multiplier, travel buffer, weights, max hours) are passed in as arguments, never hard-coded.
+4. `src/utils`, `src/types`, `src/data` — pure helpers, domain models, demo seed data.
+
+Smart Replacement rule: availability, skills, certifications, overlaps, travel feasibility and max weekly hours
+are hard eligibility filters with a rejection reason; only eligible candidates are scored. Distances are
+Haversine × road multiplier and must be labelled "estimated" in the UI. A replacement is only applied after
+manager confirmation.
+
+## Styling
+
+All colours/fonts come from `src/styles/brand-tokens.css` (values extracted from kotova.fi) and are mapped to
+Tailwind/shadcn names in `src/index.css` (`bg-primary`, `text-secondary`, `text-muted-foreground`, ...).
+Never use raw HEX values in components. Dates are shown as `dd.MM.yyyy`, times in 24 h, currency EUR.

@@ -1,0 +1,45 @@
+/*
+ * KOTOVA WORKFORCE — brand design tokens (single source of truth for colours & fonts).
+ *
+ * Brand values were extracted from the public kotova.fi CSS (Elementor global tokens)
+ * and the public logo SVG on 29.11.2026. See docs/phase-1-brand-and-architecture.md.
+ *   - "extracted" = taken directly from kotova.fi
+ *   - "derived"   = chosen by us to fit the brand (accessibility / UI needs)
+ *
+ * Components never use raw HEX values; they use these variables via Tailwind classes
+ * (bg-primary, text-muted-foreground, ...) mapped in src/index.css.
+ */
+
+:root {
+  /* ---- Brand (extracted) ---- */
+  --brand-primary: #000c54;        /* navy: --e-global-color-primary, buttons, links */
+  --brand-primary-deep: #000c45;   /* darker navy: --e-global-color-0b9214d */
+  --brand-primary-hover: #213f80;  /* button/link hover on kotova.fi */
+  --brand-secondary: #4054b2;      /* medium blue with purple undertone: headings, icons */
+  --brand-logo-navy: #1a1d38;      /* fill of kotova.fi logo-dark.svg */
+  --brand-white: #ffffff;
+  --brand-background: #f7fafd;     /* light section background on kotova.fi */
+  --brand-tint: #ccddee;           /* light blue tint/border on kotova.fi */
+
+  /* ---- Neutrals (derived) ---- */
+  --background: var(--brand-background);
+  --surface: var(--brand-white);
+  --surface-muted: #eef2f9;        /* table headers, hover rows */
+  --border: #dde4ef;
+  --text-primary: #0f1535;         /* near-navy, ~17:1 on white */
+  --text-secondary: #5b6178;       /* ~6:1 on white (kotova.fi grey #7a7a7a fails AA) */
+  --secondary-soft: #e8ebf7;       /* light tint of --brand-secondary for chips/selected */
+
+  /* ---- Status (derived, from the assignment brief) ---- */
+  --success: #16a36a;
+  --warning: #e9a23b;
+  --danger: #dc5353;
+  --info: var(--brand-secondary);
+
+  /* ---- Typography (extracted: kotova.fi uses Nunito Sans + Roboto) ---- */
+  --font-heading: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+
+  /* ---- Shape ---- */
+  --radius: 0.5rem; /* kotova.fi buttons use small radii (4px); cards slightly softer */
+}

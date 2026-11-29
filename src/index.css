@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+@import './styles/brand-tokens.css';
+
+/*
+ * Maps brand tokens to Tailwind / shadcn/ui colour names.
+ * Example: `bg-primary` -> var(--brand-primary), `text-muted-foreground` -> var(--text-secondary).
+ * Change a colour in brand-tokens.css and the whole app follows.
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--text-primary);
+
+  --color-card: var(--surface);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--text-primary);
+
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-primary-foreground: var(--brand-white);
+
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-foreground: var(--brand-white);
+  --color-secondary-soft: var(--secondary-soft);
+
+  --color-muted: var(--surface-muted);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--secondary-soft);
+  --color-accent-foreground: var(--brand-primary);
+
+  --color-border: var(--border);
+  --color-input: var(--border);
+  --color-ring: var(--brand-secondary);
+
+  --color-sidebar: var(--brand-primary);
+  --color-sidebar-foreground: var(--brand-white);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-destructive: var(--danger);
+  --color-info: var(--info);
+
+  --font-heading: var(--font-heading);
+  --font-sans: var(--font-body);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
