@@ -1,0 +1,116 @@
+import { createMemoryRepository } from '@/services/storageService'
+import type { ShiftDraft } from '@/services/schedulingService'
+import { createAppStore } from './useAppStore'
+
+const NOW = new Date(2026, 10, 29, 9, 0) // scenario Monday = 30.11.2026
+
+function setup() {
+  const repo = createMemoryRepository()
+  const store = createAppStore(repo, () => NOW)
+  return { store, repo, state: () => store.getState() }
+}
+
+const newShift = (overrides: Partial<ShiftDraft> = {}): ShiftDraft => ({
+  locationId: 'loc-02',
+  employeeId: 'emp-07',
+  date: '2026-12-01',
+  startTime: '13:00',
+  endTime: '15:00',
+  priority: 'Medium',
+  status: 'Confirmed',
+  requiredSkills: ['Regular Home Cleaning'],
+  requiredCertifications: [],
+  ...overrides,
+})
+
+describe('shift actions', () => {
+  it('creates a valid shift, logs it and persists it', () => {
+    const { state, repo } = setup()
+    const result = state().createShift(newShift())
+    expect(result.ok).toBe(true)
+    expect(state().shifts).toHaveLength(25)
+    expect(state().activityLog.slice(0, 2).map((e) => e.action)).toEqual(['Employee Assigned', 'Shift Created'])
+    expect(repo.saved?.shifts).toHaveLength(25)
+  })
+
+  it('never saves an invalid assignment', () => {
+    const { state, repo } = setup()
+    // Liisa lacks Floor Care for Pasila office.
+    const result = state().createShift(
+      newShift({ locationId: 'loc-01', employeeId: 'emp-03', requiredSkills: ['Office Cleaning', 'Floor Care'] }),
+    )
+    expect(result.ok).toBe(false)
+    // Liisa also has a shift in Kerava until 12:00 that day, so travel time fails too.
+    expect(!result.ok && result.errors).toContain('Missing required skills: Floor Care.')
+    expect(state().shifts).toHaveLength(24)
+    expect(repo.saved?.shifts).toHaveLength(24)
+  })
+
+  it('reassigns a shift and records it as Task Reassigned', () => {
+    const { state } = setup()
+    const shift = state().shifts.find((s) => s.id === 'sh-21')! // Sanna, Tikkurila Thu 08–11
+    const result = state().updateShift(shift.id, { ...shift, employeeId: 'emp-06' })
+    expect(result.ok).toBe(true)
+    expect(state().shifts.find((s) => s.id === 'sh-21')?.employeeId).toBe('emp-06')
+    expect(state().activityLog[0]?.action).toBe('Task Reassigned')
+  })
+
+  it('sets an unassigned shift to Open', () => {
+    const { state } = setup()
+    const result = state().createShift(newShift({ employeeId: null }))
+    expect(result.ok && result.value.status).toBe('Open')
+  })
+
+  it('deletes a shift and unlinks incidents', () => {
+    const { state } = setup()
+    state().deleteShift('sh-24')
+    expect(state().shifts.some((s) => s.id === 'sh-24')).toBe(false)
+    expect(state().incidents.find((i) => i.id === 'inc-03')?.shiftId).toBeNull()
+    expect(state().activityLog[0]?.action).toBe('Shift Deleted')
+  })
+})
+
+describe('absence actions', () => {
+  it('marks a sick employee’s upcoming shifts as Needs Replacement and opens incidents', () => {
+    const { state } = setup()
+    // Johanna sick on scenario Monday + Wednesday.
+    const result = state().addAbsence('emp-07', { type: 'Sick Leave', from: '2026-11-30', to: '2026-12-02' })
+    expect(result.ok && result.value.affectedShifts.map((s) => s.id)).toEqual(['sh-10', 'sh-19'])
+    expect(state().shifts.find((s) => s.id === 'sh-10')?.status).toBe('Needs Replacement')
+
+    const newIncidents = state().incidents.filter((i) => i.employeeId === 'emp-07' && i.type === 'Employee Absence')
+    expect(newIncidents.map((i) => i.shiftId).sort()).toEqual(['sh-10', 'sh-19'])
+    expect(state().activityLog.map((e) => e.action)).toContain('Employee Marked Sick')
+  })
+
+  it('rejects an end date before the start date', () => {
+    const { state } = setup()
+    const result = state().addAbsence('emp-07', { type: 'Sick Leave', from: '2026-12-02', to: '2026-11-30' })
+    expect(result.ok).toBe(false)
+  })
+})
+
+describe('location actions', () => {
+  it('blocks deleting a location with upcoming shifts', () => {
+    const { state } = setup()
+    const result = state().deleteLocation('loc-01')
+    expect(result.ok).toBe(false)
+    expect(state().locations).toHaveLength(8)
+  })
+
+  it('deletes a location without upcoming shifts', () => {
+    const { state } = setup()
+    const location = state().createLocation({ ...state().locations[0]!, name: 'Temporary site' })
+    expect(state().deleteLocation(location.id).ok).toBe(true)
+    expect(state().locations.some((l) => l.id === location.id)).toBe(false)
+  })
+})
+
+describe('settings', () => {
+  it('updates settings and logs it', () => {
+    const { state } = setup()
+    state().updateSettings({ ...state().settings, costPerKm: 0.6 })
+    expect(state().settings.costPerKm).toBe(0.6)
+    expect(state().activityLog[0]?.action).toBe('Settings Updated')
+  })
+})
