@@ -47,8 +47,9 @@ describe('weekly workload and travel', () => {
 
   it('sums hours per employee in the week, busiest first', () => {
     const rows = getWeeklyWorkload(createDemoData(NOW), '2026-11-30')
-    expect(rows[0]?.employee.id).toBe('emp-09') // Elina: 3 h + 4 h
-    expect(rows[0]?.hours).toBe(7)
+    expect(rows[0]?.employee.id).toBe('emp-06') // Petri: 3 h + 6 h
+    expect(rows[0]?.hours).toBe(9)
+    expect(rows.find((r) => r.employee.id === 'emp-09')?.hours).toBe(7) // Elina: 3 h + 4 h
     expect(rows.find((r) => r.employee.id === 'emp-07')?.hours).toBe(4.5) // Johanna: 1.5 h + 3 h
     expect(rows.find((r) => r.employee.id === 'emp-01')?.hours).toBe(0) // Anna's shift needs replacement
   })

@@ -90,7 +90,8 @@ export function createDemoShifts(ctx: DemoContext): Shift[] {
 
     // --- Rest of the scenario week ---
     { id: 'sh-15', locationId: 'loc-02', employeeId: 'emp-09', date: day(1), startTime: '09:00', endTime: '12:00' },
-    { id: 'sh-16', locationId: 'loc-05', employeeId: 'emp-06', date: day(1), startTime: '13:00', endTime: '16:00' },
+    // Petri: long afternoon at Tikkurila -> 9 h this week ("higher workload" in the scenario).
+    { id: 'sh-16', locationId: 'loc-05', employeeId: 'emp-06', date: day(1), startTime: '12:00', endTime: '18:00', notes: 'Extended clean after office renovation.' },
     { id: 'sh-17', locationId: 'loc-06', employeeId: 'emp-03', date: day(1), startTime: '10:00', endTime: '12:00' },
     { id: 'sh-18', locationId: 'loc-03', employeeId: 'emp-09', date: day(2), startTime: '10:00', endTime: '14:00' },
     { id: 'sh-19', locationId: 'loc-02', employeeId: 'emp-07', date: day(2), startTime: '09:00', endTime: '12:00' },

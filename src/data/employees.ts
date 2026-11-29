@@ -30,7 +30,7 @@ const ALL_DAYS: Weekday[] = [...MON_SAT, 'sun']
  *  emp-03 Liisa     very close, but no Floor Care                     -> rejected: missing skill
  *  emp-04 Jari      qualified and free, but lives in Nurmijärvi       -> eligible, far away / expensive
  *  emp-05 Sanna     has cleaned Pasila before                          -> eligible, customer continuity
- *  emp-06 Petri     lives closest of the eligible, extra skills       -> eligible, higher workload
+ *  emp-06 Petri     lives closest of the eligible, extra skills       -> eligible, higher workload (9 h)
  *  emp-07 Johanna   finishes a job in Kallio at 06:30, 2 km away      -> eligible, previous location is
  *                                                                        much closer than her home
  *  emp-08 Timo      next shift 12:15 in Järvenpää                     -> rejected: cannot travel in time

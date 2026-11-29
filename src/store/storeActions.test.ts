@@ -114,3 +114,45 @@ describe('settings', () => {
     expect(state().activityLog[0]?.action).toBe('Settings Updated')
   })
 })
+
+describe('assignReplacement (Smart Replacement confirmation)', () => {
+  it('assigns the selected candidate and applies all side effects', () => {
+    const { state, repo } = setup()
+    const result = state().assignReplacement('sh-09', 'emp-07') // Johanna
+
+    expect(result.ok).toBe(true)
+    // 1–4: shift updated, absent employee removed, new one assigned, status Confirmed
+    expect(state().shifts.find((s) => s.id === 'sh-09')).toMatchObject({ employeeId: 'emp-07', status: 'Confirmed' })
+    // 5: incident resolved
+    expect(state().incidents.find((i) => i.id === 'inc-01')?.status).toBe('Resolved')
+    // 6: activity log
+    const [first, second] = state().activityLog
+    expect(second?.action).toBe('Employee Replaced')
+    expect(second?.description).toContain('Anna Korhonen replaced by Johanna Koskinen')
+    expect(first?.action).toBe('Incident Resolved')
+    // persisted
+    expect(repo.saved?.shifts.find((s) => s.id === 'sh-09')?.employeeId).toBe('emp-07')
+  })
+
+  it('refuses a rejected candidate and changes nothing', () => {
+    const { state } = setup()
+    const before = state().shifts
+    const result = state().assignReplacement('sh-09', 'emp-03') // Liisa: no Floor Care
+    expect(result).toEqual({ ok: false, errors: ['Missing required skills: Floor Care.'] })
+    expect(state().shifts).toBe(before)
+    expect(state().incidents.find((i) => i.id === 'inc-01')?.status).toBe('Open')
+  })
+
+  it('updates workloads, because they are derived from shifts', () => {
+    const { state } = setup()
+    state().assignReplacement('sh-09', 'emp-05') // Sanna, 5 h
+    const sanna = state().shifts.filter((s) => s.employeeId === 'emp-05' && s.date >= '2026-11-30' && s.date <= '2026-12-06')
+    expect(sanna.map((s) => s.id).sort()).toEqual(['sh-09', 'sh-21'])
+  })
+
+  it('cannot assign the same shift twice to the same person', () => {
+    const { state } = setup()
+    state().assignReplacement('sh-09', 'emp-07')
+    expect(state().assignReplacement('sh-09', 'emp-07').ok).toBe(false)
+  })
+})

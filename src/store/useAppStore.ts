@@ -4,6 +4,7 @@ import { applyAbsence, describeAbsence, validateAbsence, type AbsenceInput } fro
 import { createActivityEntry, prependActivity, type ActivityInput } from '@/services/activityService'
 import { describeShift } from '@/services/incidentService'
 import { getLocationDeleteBlockers } from '@/services/locationService'
+import { describeReplacement, findReplacementCandidates, type Candidate } from '@/services/replacementService'
 import { normalizeShiftStatus, validateShift, type ShiftDraft } from '@/services/schedulingService'
 import { createLocalStorageRepository, type DataRepository } from '@/services/storageService'
 import type { ActivityLogEntry, AppData, AppSettings, Employee, Location, Shift } from '@/types'
@@ -29,6 +30,8 @@ export interface AppState extends AppData {
   createShift: (draft: ShiftDraft) => ActionResult<Shift>
   updateShift: (id: string, draft: ShiftDraft) => ActionResult<Shift>
   deleteShift: (id: string) => void
+  /** Smart Replacement confirmation. Only eligible candidates can be assigned. */
+  assignReplacement: (shiftId: string, employeeId: string) => ActionResult<Candidate>
 
   addEmployee: (input: EmployeeInput) => Employee
   updateEmployee: (id: string, input: EmployeeInput) => void
@@ -161,6 +164,52 @@ export function createAppStore(repository: DataRepository, clock: () => Date = (
             locationId: shift.locationId,
           }),
         })
+      },
+
+      assignReplacement: (shiftId, employeeId) => {
+        const state = get()
+        // Re-run the engine at confirmation time: data may have changed since the list was shown.
+        const result = findReplacementCandidates(shiftId, state)
+        if (!result) return fail(['Shift not found.'])
+        const candidate = result.candidates.find((c) => c.employee.id === employeeId)
+        if (!candidate) {
+          const rejection = result.rejected.find((r) => r.employee.id === employeeId)
+          return fail(rejection ? rejection.issues.map((i) => i.message) : ['Employee is not an eligible candidate.'])
+        }
+        if (candidate.isCurrentAssignee) return fail([`${candidate.employee.fullName} is already assigned to this shift.`])
+
+        const { shift, location } = result
+        const previousEmployeeId = shift.employeeId
+        const resolvedIncidents = state.incidents.filter(
+          (i) => i.shiftId === shiftId && (i.status === 'Open' || i.status === 'In Progress'),
+        )
+        const logs: ActivityInput[] = [
+          {
+            action: previousEmployeeId ? 'Employee Replaced' : 'Employee Assigned',
+            description: previousEmployeeId
+              ? `${employeeName(previousEmployeeId)} replaced by ${describeReplacement(candidate, shift, location, state.settings.currency)}`
+              : describeReplacement(candidate, shift, location, state.settings.currency),
+            employeeId,
+            locationId: location.id,
+          },
+          ...resolvedIncidents.map((i) => ({
+            action: 'Incident Resolved' as const,
+            description: `Incident "${i.title}" resolved: ${candidate.employee.fullName} covers the shift.`,
+            employeeId,
+            locationId: location.id,
+          })),
+        ]
+
+        set({
+          // 1–4: assign the selected employee (the absent one is removed) and confirm the shift.
+          shifts: state.shifts.map((s) => (s.id === shiftId ? { ...s, employeeId, status: 'Confirmed' } : s)),
+          // 5: close the related incident(s).
+          incidents: state.incidents.map((i) => (resolvedIncidents.includes(i) ? { ...i, status: 'Resolved' } : i)),
+          // 6: audit trail.
+          activityLog: withLog(state.activityLog, ...logs),
+        })
+        // 7–9: dashboard, workloads and travel costs are derived from shifts, so they update automatically.
+        return ok(candidate)
       },
 
       // ---------- Employees ----------
