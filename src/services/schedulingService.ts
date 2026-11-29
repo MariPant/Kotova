@@ -75,7 +75,7 @@ export function validateAssignment(draft: ShiftDraft, employee: Employee, ctx: S
   if (absence) {
     issues.push({
       code: 'ABSENT',
-      message: `${name} is on ${absence.type} (${formatDate(absence.from)}–${formatDate(absence.to)}).`,
+      message: `${name} is absent: ${absence.type} ${formatDate(absence.from)}–${formatDate(absence.to)}.`,
     })
   }
   const window = employee.availability[weekdayOf(draft.date)]

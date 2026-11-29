@@ -19,6 +19,7 @@ readable code over clever abstractions.
 - `npm run typecheck` — TypeScript only
 - `npm test` — Vitest once; `npm run test:watch` for watch mode
 - Single test file: `npx vitest run src/path/to/file.test.ts`; single test: add `-t "test name"`
+- `npm run format` / `npm run format:check` — Prettier (single quotes, no semicolons, width 120)
 
 Local Node is 20.11, so Vite is pinned to v6 (Vite 7 needs Node 20.19+). The global npm 10.2.4 crashes with
 `Cannot read properties of null (reading 'edgesOut')` when adding packages; use `npx -y npm@10.9 install <pkg>`.

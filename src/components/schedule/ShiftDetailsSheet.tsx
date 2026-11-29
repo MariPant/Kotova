@@ -133,7 +133,7 @@ function ShiftDetails({ shift, onDeleted }: { shift: Shift; onDeleted: () => voi
               </div>
               {absence && (
                 <p className="mt-3 rounded bg-danger/10 px-2 py-1.5 text-sm font-medium text-danger-strong">
-                  {employee.fullName} is on {absence.type} ({formatDate(absence.from)}–{formatDate(absence.to)}).
+                  {employee.fullName} is absent: {absence.type} {formatDate(absence.from)}–{formatDate(absence.to)}.
                 </p>
               )}
             </div>
