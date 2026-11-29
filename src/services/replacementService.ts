@@ -91,7 +91,8 @@ export interface ReplacementResult {
 /** Same day, not the shift itself, not a shift that is being given away. */
 function sameDayShifts(employeeId: string, shift: Shift, shifts: Shift[]): Shift[] {
   return shifts.filter(
-    (s) => s.employeeId === employeeId && s.id !== shift.id && s.date === shift.date && s.status !== 'Needs Replacement',
+    (s) =>
+      s.employeeId === employeeId && s.id !== shift.id && s.date === shift.date && s.status !== 'Needs Replacement',
   )
 }
 
@@ -170,10 +171,12 @@ export function explainCandidate(c: Candidate, shift: Shift, location: Location,
       : 'No special skills required.',
   )
   if (c.extraSkills.length) lines.push(`Extra relevant skills: ${c.extraSkills.join(', ')}.`)
-  if (shift.requiredCertifications.length) lines.push(`Has required certifications: ${shift.requiredCertifications.join(', ')}.`)
+  if (shift.requiredCertifications.length)
+    lines.push(`Has required certifications: ${shift.requiredCertifications.join(', ')}.`)
   lines.push('No schedule conflicts.')
 
-  if (c.familiarity === 'Regular Cleaner') lines.push(`Regular cleaner of ${location.customerName} — the customer knows them.`)
+  if (c.familiarity === 'Regular Cleaner')
+    lines.push(`Regular cleaner of ${location.customerName} — the customer knows them.`)
   else if (c.familiarity === 'Previous Cleaner')
     lines.push(`Previously worked at this customer location (${plural(c.previousVisits, 'completed visit')}).`)
   else lines.push('No previous visits at this location — would be a new face for the customer.')
@@ -184,13 +187,20 @@ export function explainCandidate(c: Candidate, shift: Shift, location: Location,
       `Starts from the previous shift at ${origin.label}: ${formatKm(trip.estimatedRoadKm)} instead of ${formatKm(fromHome.estimatedRoadKm)} from home.`,
     )
   }
-  lines.push(`Estimated travel distance: ${formatKm(trip.estimatedRoadKm)} (straight-line ${formatKm(trip.straightLineKm)}), about ${trip.estimatedMinutes} min.`)
+  lines.push(
+    `Estimated travel distance: ${formatKm(trip.estimatedRoadKm)} (straight-line ${formatKm(trip.straightLineKm)}), about ${trip.estimatedMinutes} min.`,
+  )
   lines.push(`Estimated travel cost: ${formatCurrency(trip.estimatedCost, settings.currency)}.`)
-  if (c.travel.toNext) lines.push(`Next shift that day is ${formatKm(c.travel.toNext.estimatedRoadKm)} away — reachable in time.`)
+  if (c.travel.toNext)
+    lines.push(`Next shift that day is ${formatKm(c.travel.toNext.estimatedRoadKm)} away — reachable in time.`)
   lines.push(
     `Weekly workload: ${formatHours(c.weeklyHoursBefore)} scheduled → ${formatHours(c.weeklyHoursAfter)} with this shift (max ${formatHours(c.employee.maxWeeklyHours)}).`,
   )
-  lines.push(c.inPreferredArea ? `${location.area} is one of the employee’s preferred work areas.` : `${location.area} is not a preferred work area.`)
+  lines.push(
+    c.inPreferredArea
+      ? `${location.area} is one of the employee’s preferred work areas.`
+      : `${location.area} is not a preferred work area.`,
+  )
   return lines
 }
 
@@ -213,7 +223,8 @@ export function sortCandidates(candidates: Candidate[], mode: SortMode): Candida
     'Lowest Travel Cost': (a, b) => a.travel.trip.estimatedCost - b.travel.trip.estimatedCost,
     'Shortest Distance': (a, b) => a.travel.trip.estimatedRoadKm - b.travel.trip.estimatedRoadKm,
     'Best Customer Continuity': (a, b) => b.scores.customerContinuity - a.scores.customerContinuity,
-    'Lowest Workload': (a, b) => a.weeklyHoursBefore / a.employee.maxWeeklyHours - b.weeklyHoursBefore / b.employee.maxWeeklyHours,
+    'Lowest Workload': (a, b) =>
+      a.weeklyHoursBefore / a.employee.maxWeeklyHours - b.weeklyHoursBefore / b.employee.maxWeeklyHours,
   }
   return [...candidates].sort((a, b) => primary[mode](a, b) || byScore(a, b))
 }
@@ -244,7 +255,9 @@ export function findReplacementCandidates(shiftId: string, data: AppData): Repla
     location,
     candidates: sorted,
     rejected: rejected.sort((a, b) => a.employee.fullName.localeCompare(b.employee.fullName, 'fi')),
-    regularCleaner: regular ? { employee: regular, available: !regularRejection, issues: regularRejection?.issues ?? [] } : null,
+    regularCleaner: regular
+      ? { employee: regular, available: !regularRejection, issues: regularRejection?.issues ?? [] }
+      : null,
     recommended: sorted.find((c) => !c.isCurrentAssignee) ?? null,
   }
 }

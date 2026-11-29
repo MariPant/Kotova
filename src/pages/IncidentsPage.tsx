@@ -6,7 +6,11 @@ export function IncidentsPage() {
   return (
     <>
       <PageHeader title="Tasks & Incidents" description="Absences, urgent requests and deadlines." />
-      <EmptyState icon={TriangleAlert} title="Tasks & Incidents is being built" description="This page is implemented in Phase 5." />
+      <EmptyState
+        icon={TriangleAlert}
+        title="Tasks & Incidents is being built"
+        description="This page is implemented in Phase 5."
+      />
     </>
   )
 }

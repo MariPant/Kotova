@@ -18,10 +18,13 @@ export const shiftFormSchema = z
     requiredCertifications: z.array(z.enum(CERTIFICATIONS)),
     notes: z.string(),
   })
-  .refine((v) => !TIME.test(v.startTime) || !TIME.test(v.endTime) || timeToMinutes(v.endTime) > timeToMinutes(v.startTime), {
-    message: 'End time must be after start time.',
-    path: ['endTime'],
-  })
+  .refine(
+    (v) => !TIME.test(v.startTime) || !TIME.test(v.endTime) || timeToMinutes(v.endTime) > timeToMinutes(v.startTime),
+    {
+      message: 'End time must be after start time.',
+      path: ['endTime'],
+    },
+  )
 
 export type ShiftFormValues = z.infer<typeof shiftFormSchema>
 

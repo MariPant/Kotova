@@ -93,7 +93,10 @@ function EmployeeDetails({ employee }: { employee: Employee }) {
         <div className="grid grid-cols-3 gap-3 text-center">
           <div className="rounded-md bg-muted p-3">
             <p className="font-heading text-xl font-extrabold text-primary">
-              {formatHours(weekHours)} <span className="text-sm font-semibold text-muted-foreground">/ {formatHours(employee.maxWeeklyHours)}</span>
+              {formatHours(weekHours)}{' '}
+              <span className="text-sm font-semibold text-muted-foreground">
+                / {formatHours(employee.maxWeeklyHours)}
+              </span>
             </p>
             <p className="text-xs text-muted-foreground">This week</p>
           </div>
@@ -108,16 +111,28 @@ function EmployeeDetails({ employee }: { employee: Employee }) {
         </div>
 
         <Section title="Skills">
-          <div className="flex flex-wrap gap-1.5">{employee.skills.map((s) => <Chip key={s}>{s}</Chip>)}</div>
+          <div className="flex flex-wrap gap-1.5">
+            {employee.skills.map((s) => (
+              <Chip key={s}>{s}</Chip>
+            ))}
+          </div>
         </Section>
         <Section title="Certifications">
           <div className="flex flex-wrap gap-1.5">
-            {employee.certifications.length ? employee.certifications.map((c) => <Chip key={c}>{c}</Chip>) : <p className="text-sm text-muted-foreground">None</p>}
+            {employee.certifications.length ? (
+              employee.certifications.map((c) => <Chip key={c}>{c}</Chip>)
+            ) : (
+              <p className="text-sm text-muted-foreground">None</p>
+            )}
           </div>
         </Section>
         <Section title="Preferred work areas">
           <div className="flex flex-wrap gap-1.5">
-            {employee.preferredAreas.length ? employee.preferredAreas.map((a) => <Chip key={a}>{a}</Chip>) : <p className="text-sm text-muted-foreground">No preference</p>}
+            {employee.preferredAreas.length ? (
+              employee.preferredAreas.map((a) => <Chip key={a}>{a}</Chip>)
+            ) : (
+              <p className="text-sm text-muted-foreground">No preference</p>
+            )}
           </div>
         </Section>
 
@@ -126,7 +141,10 @@ function EmployeeDetails({ employee }: { employee: Employee }) {
             {WEEKDAYS.map((d) => {
               const range = employee.availability[d]
               return (
-                <div key={d} className={range ? 'rounded bg-secondary-soft p-1.5' : 'rounded bg-muted p-1.5 text-muted-foreground'}>
+                <div
+                  key={d}
+                  className={range ? 'rounded bg-secondary-soft p-1.5' : 'rounded bg-muted p-1.5 text-muted-foreground'}
+                >
                   <dt className="font-semibold capitalize">{d}</dt>
                   <dd className="tabular-nums">{range ? `${range.start}–${range.end}` : 'Off'}</dd>
                 </div>

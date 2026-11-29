@@ -24,7 +24,10 @@ export function Panel({ title, description, link, actions, children, className }
         </div>
         {actions}
         {link && (
-          <Link to={link.to} className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary">
+          <Link
+            to={link.to}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary"
+          >
             {link.label} <ArrowRight aria-hidden="true" className="size-3.5" />
           </Link>
         )}

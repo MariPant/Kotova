@@ -57,7 +57,13 @@ export function applyAbsence(
   })
 
   const newIncidents = affectedShifts.map((s) =>
-    createAbsenceIncident(employee, s, locations.find((l) => l.id === s.locationId), input.type, now),
+    createAbsenceIncident(
+      employee,
+      s,
+      locations.find((l) => l.id === s.locationId),
+      input.type,
+      now,
+    ),
   )
 
   return { employee: updatedEmployee, shifts: updatedShifts, affectedShifts, newIncidents }

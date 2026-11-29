@@ -45,7 +45,11 @@ function ShiftPicker() {
           {items.map((s) => (
             <li key={s.id} className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <div className="flex-1">
-                <ShiftRow shift={s} location={locations.find((l) => l.id === s.locationId)} employee={employees.find((e) => e.id === s.employeeId)} />
+                <ShiftRow
+                  shift={s}
+                  location={locations.find((l) => l.id === s.locationId)}
+                  employee={employees.find((e) => e.id === s.employeeId)}
+                />
               </div>
               <Button asChild>
                 <Link to={`/replacement/${s.id}`}>
@@ -106,10 +110,16 @@ function ReplacementForShift({ shiftId }: { shiftId: string }) {
 
   return (
     <>
-      <Link to="/replacement" className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary">
+      <Link
+        to="/replacement"
+        className="mb-3 inline-flex items-center gap-1 text-sm font-semibold text-secondary hover:text-primary"
+      >
         <ArrowLeft aria-hidden="true" className="size-4" /> All shifts needing a cleaner
       </Link>
-      <PageHeader title="Smart Replacement" description="Hard requirements first, then a transparent score. You confirm the final choice." />
+      <PageHeader
+        title="Smart Replacement"
+        description="Hard requirements first, then a transparent score. You confirm the final choice."
+      />
 
       {/* The shift */}
       <section aria-label="Shift to cover" className="mb-6 rounded-lg border bg-card p-5">
@@ -154,24 +164,34 @@ function ReplacementForShift({ shiftId }: { shiftId: string }) {
                 <span>
                   Regular cleaner: <strong>{regularCleaner.employee.fullName}</strong> —{' '}
                   {regularCleaner.available ? (
-                    <span className="font-semibold text-success-strong">available, recommended first to keep continuity.</span>
+                    <span className="font-semibold text-success-strong">
+                      available, recommended first to keep continuity.
+                    </span>
                   ) : (
-                    <span className="text-muted-foreground">not available. {regularCleaner.issues[0]?.message} Searching for alternatives.</span>
+                    <span className="text-muted-foreground">
+                      not available. {regularCleaner.issues[0]?.message} Searching for alternatives.
+                    </span>
                   )}
                 </span>
               </p>
             ) : (
-              <p className="rounded-md border px-3 py-2 text-muted-foreground">One-off customer — no regular cleaner.</p>
+              <p className="rounded-md border px-3 py-2 text-muted-foreground">
+                One-off customer — no regular cleaner.
+              </p>
             )}
           </div>
         </div>
       </section>
 
       {assigned && (
-        <div role="status" className="mb-6 flex flex-col gap-3 rounded-lg border border-success/40 bg-success/10 p-4 sm:flex-row sm:items-center">
+        <div
+          role="status"
+          className="mb-6 flex flex-col gap-3 rounded-lg border border-success/40 bg-success/10 p-4 sm:flex-row sm:items-center"
+        >
           <CheckCircle2 aria-hidden="true" className="size-6 shrink-0 text-success-strong" />
           <p className="flex-1 text-sm">
-            <strong>{assigned.employee.fullName}</strong> now covers this shift. The schedule, incident, dashboard and Activity Log were updated.
+            <strong>{assigned.employee.fullName}</strong> now covers this shift. The schedule, incident, dashboard and
+            Activity Log were updated.
           </p>
           <div className="flex gap-2">
             <Button size="sm" variant="outline" asChild>

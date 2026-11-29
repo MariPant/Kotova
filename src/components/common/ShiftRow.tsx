@@ -26,7 +26,9 @@ export function ShiftRow({ shift, location, employee, hideDate, showEmployee = t
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold text-primary">{location?.name ?? 'Unknown location'}</p>
         {showEmployee && (
-          <p className={cn('truncate text-xs', employee ? 'text-muted-foreground' : 'font-semibold text-danger-strong')}>
+          <p
+            className={cn('truncate text-xs', employee ? 'text-muted-foreground' : 'font-semibold text-danger-strong')}
+          >
             {employee ? employee.fullName : 'Unassigned'}
           </p>
         )}
@@ -40,7 +42,11 @@ export function ShiftRow({ shift, location, employee, hideDate, showEmployee = t
 
   const className = 'flex w-full items-center gap-3 rounded-md border bg-card px-3 py-2.5 text-left'
   return onClick ? (
-    <button type="button" onClick={onClick} className={cn(className, 'transition-colors hover:border-secondary/40 hover:bg-secondary-soft/40')}>
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(className, 'transition-colors hover:border-secondary/40 hover:bg-secondary-soft/40')}
+    >
       {content}
     </button>
   ) : (

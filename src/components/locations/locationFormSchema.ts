@@ -9,13 +9,23 @@ export const locationFormSchema = z
     name: z.string().trim().min(2, 'Enter a location name.'),
     address: z.string().trim().min(3, 'Enter the address.'),
     area: z.enum(AREAS),
-    lat: z.number({ error: 'Enter a latitude.' }).min(B.minLat, 'Outside the service area.').max(B.maxLat, 'Outside the service area.'),
-    lng: z.number({ error: 'Enter a longitude.' }).min(B.minLng, 'Outside the service area.').max(B.maxLng, 'Outside the service area.'),
+    lat: z
+      .number({ error: 'Enter a latitude.' })
+      .min(B.minLat, 'Outside the service area.')
+      .max(B.maxLat, 'Outside the service area.'),
+    lng: z
+      .number({ error: 'Enter a longitude.' })
+      .min(B.minLng, 'Outside the service area.')
+      .max(B.maxLng, 'Outside the service area.'),
     cleaningType: z.enum(CLEANING_TYPES),
     requiredSkills: z.array(z.enum(SKILLS)).min(1, 'Select at least one required skill.'),
     requiredCertifications: z.array(z.enum(CERTIFICATIONS)),
     priority: z.enum(PRIORITIES),
-    cleaningDurationMinutes: z.number({ error: 'Enter minutes.' }).int().min(30, 'At least 30 minutes.').max(720, 'At most 12 hours.'),
+    cleaningDurationMinutes: z
+      .number({ error: 'Enter minutes.' })
+      .int()
+      .min(30, 'At least 30 minutes.')
+      .max(720, 'At most 12 hours.'),
     preferredStartTime: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Use HH:mm.'),
     specialInstructions: z.string(),
     recurring: z.boolean(),

@@ -62,7 +62,9 @@ export function UrgentIssues({ issues, employeeOf, locationOf }: UrgentIssuesPro
             <AlertTriangle aria-hidden="true" className="hidden size-5 shrink-0 text-danger sm:block" />
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-foreground">
-                {issue.kind === 'replacement' ? `Replacement needed — ${location?.name}` : `Unassigned shift — ${location?.name}`}
+                {issue.kind === 'replacement'
+                  ? `Replacement needed — ${location?.name}`
+                  : `Unassigned shift — ${location?.name}`}
               </p>
               <p className="text-xs text-muted-foreground">
                 {when}

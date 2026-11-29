@@ -29,7 +29,12 @@ export const NAV_ITEMS: NavItem[] = [
   { path: '/schedule', label: 'Schedule', description: 'Plan and manage shifts', icon: CalendarDays },
   { path: '/employees', label: 'Employees', description: 'Cleaners, skills and availability', icon: Users },
   { path: '/locations', label: 'Locations', description: 'Customers and cleaning sites', icon: MapPin },
-  { path: '/incidents', label: 'Tasks & Incidents', description: 'Absences, urgent requests and deadlines', icon: TriangleAlert },
+  {
+    path: '/incidents',
+    label: 'Tasks & Incidents',
+    description: 'Absences, urgent requests and deadlines',
+    icon: TriangleAlert,
+  },
   {
     path: '/replacement',
     label: 'Smart Replacement',

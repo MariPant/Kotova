@@ -52,8 +52,12 @@ export function TravelCostOverview({ overview, locationOf, currency, multiplier 
                       {formatDate(shift.date)} · from {fromLabel}
                     </p>
                   </td>
-                  <td className="py-2 text-right whitespace-nowrap text-muted-foreground tabular-nums">{formatKm(travel.estimatedRoadKm)}</td>
-                  <td className="py-2 pl-3 text-right font-semibold whitespace-nowrap tabular-nums">{formatCurrency(travel.estimatedCost, currency)}</td>
+                  <td className="py-2 text-right whitespace-nowrap text-muted-foreground tabular-nums">
+                    {formatKm(travel.estimatedRoadKm)}
+                  </td>
+                  <td className="py-2 pl-3 text-right font-semibold whitespace-nowrap tabular-nums">
+                    {formatCurrency(travel.estimatedCost, currency)}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -61,7 +65,8 @@ export function TravelCostOverview({ overview, locationOf, currency, multiplier 
         )}
       </div>
       <p className="text-xs text-muted-foreground">
-        Estimates: straight-line distance × {multiplier}, from home or the previous shift that day. Not actual road routes.
+        Estimates: straight-line distance × {multiplier}, from home or the previous shift that day. Not actual road
+        routes.
       </p>
     </div>
   )

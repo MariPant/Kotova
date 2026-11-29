@@ -50,7 +50,8 @@ export function SchedulePage() {
     () =>
       shifts.filter(
         (s) =>
-          (employeeFilter === 'all' || (employeeFilter === 'unassigned' ? s.employeeId === null : s.employeeId === employeeFilter)) &&
+          (employeeFilter === 'all' ||
+            (employeeFilter === 'unassigned' ? s.employeeId === null : s.employeeId === employeeFilter)) &&
           (locationFilter === 'all' || s.locationId === locationFilter) &&
           (statusFilter === 'all' || s.status === statusFilter),
       ),
@@ -59,7 +60,12 @@ export function SchedulePage() {
 
   const move = (direction: 1 | -1) => {
     const current = fromDateKey(date)
-    const next = view === 'day' ? addDays(current, direction) : view === 'week' ? addDays(current, 7 * direction) : addMonths(current, direction)
+    const next =
+      view === 'day'
+        ? addDays(current, direction)
+        : view === 'week'
+          ? addDays(current, 7 * direction)
+          : addMonths(current, direction)
     updateParams({ date: toDateKey(next) })
   }
 
@@ -115,7 +121,12 @@ export function SchedulePage() {
         <h2 className="font-heading text-base font-bold text-primary lg:mr-auto">{title}</h2>
 
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:flex">
-          <NativeSelect aria-label="Filter by employee" className="lg:w-44" value={employeeFilter} onChange={(e) => setEmployeeFilter(e.target.value)}>
+          <NativeSelect
+            aria-label="Filter by employee"
+            className="lg:w-44"
+            value={employeeFilter}
+            onChange={(e) => setEmployeeFilter(e.target.value)}
+          >
             <option value="all">All employees</option>
             <option value="unassigned">Unassigned</option>
             {employees.map((e) => (
@@ -124,7 +135,12 @@ export function SchedulePage() {
               </option>
             ))}
           </NativeSelect>
-          <NativeSelect aria-label="Filter by location" className="lg:w-44" value={locationFilter} onChange={(e) => setLocationFilter(e.target.value)}>
+          <NativeSelect
+            aria-label="Filter by location"
+            className="lg:w-44"
+            value={locationFilter}
+            onChange={(e) => setLocationFilter(e.target.value)}
+          >
             <option value="all">All locations</option>
             {locations.map((l) => (
               <option key={l.id} value={l.id}>
@@ -132,7 +148,12 @@ export function SchedulePage() {
               </option>
             ))}
           </NativeSelect>
-          <NativeSelect aria-label="Filter by status" className="lg:w-44" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+          <NativeSelect
+            aria-label="Filter by status"
+            className="lg:w-44"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+          >
             <option value="all">All statuses</option>
             {SHIFT_STATUSES.map((s) => (
               <option key={s}>{s}</option>
@@ -143,7 +164,9 @@ export function SchedulePage() {
 
       {view === 'day' && <DayView date={date} {...calendarProps} />}
       {view === 'week' && <WeekView date={date} {...calendarProps} />}
-      {view === 'month' && <MonthView date={date} onSelectDay={(day) => updateParams({ view: 'day', date: day })} {...calendarProps} />}
+      {view === 'month' && (
+        <MonthView date={date} onSelectDay={(day) => updateParams({ view: 'day', date: day })} {...calendarProps} />
+      )}
 
       <ShiftDetailsSheet shiftId={openShiftId} onClose={() => updateParams({ shift: null })} />
       <ShiftFormDialog open={createOpen} onOpenChange={setCreateOpen} defaultDate={date} />

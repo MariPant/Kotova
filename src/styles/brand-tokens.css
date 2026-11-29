@@ -12,23 +12,23 @@
 
 :root {
   /* ---- Brand (extracted) ---- */
-  --brand-primary: #000c54;        /* navy: --e-global-color-primary, buttons, links */
-  --brand-primary-deep: #000c45;   /* darker navy: --e-global-color-0b9214d */
-  --brand-primary-hover: #213f80;  /* button/link hover on kotova.fi */
-  --brand-secondary: #4054b2;      /* medium blue with purple undertone: headings, icons */
-  --brand-logo-navy: #1a1d38;      /* fill of kotova.fi logo-dark.svg */
+  --brand-primary: #000c54; /* navy: --e-global-color-primary, buttons, links */
+  --brand-primary-deep: #000c45; /* darker navy: --e-global-color-0b9214d */
+  --brand-primary-hover: #213f80; /* button/link hover on kotova.fi */
+  --brand-secondary: #4054b2; /* medium blue with purple undertone: headings, icons */
+  --brand-logo-navy: #1a1d38; /* fill of kotova.fi logo-dark.svg */
   --brand-white: #ffffff;
-  --brand-background: #f7fafd;     /* light section background on kotova.fi */
-  --brand-tint: #ccddee;           /* light blue tint/border on kotova.fi */
+  --brand-background: #f7fafd; /* light section background on kotova.fi */
+  --brand-tint: #ccddee; /* light blue tint/border on kotova.fi */
 
   /* ---- Neutrals (derived) ---- */
   --background: var(--brand-background);
   --surface: var(--brand-white);
-  --surface-muted: #eef2f9;        /* table headers, hover rows */
+  --surface-muted: #eef2f9; /* table headers, hover rows */
   --border: #dde4ef;
-  --text-primary: #0f1535;         /* near-navy, ~17:1 on white */
-  --text-secondary: #5b6178;       /* ~6:1 on white (kotova.fi grey #7a7a7a fails AA) */
-  --secondary-soft: #e8ebf7;       /* light tint of --brand-secondary for chips/selected */
+  --text-primary: #0f1535; /* near-navy, ~17:1 on white */
+  --text-secondary: #5b6178; /* ~6:1 on white (kotova.fi grey #7a7a7a fails AA) */
+  --secondary-soft: #e8ebf7; /* light tint of --brand-secondary for chips/selected */
 
   /* ---- Status (derived, from the assignment brief) ---- */
   --success: #16a36a;

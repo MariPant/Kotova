@@ -126,7 +126,9 @@ function ShiftDetails({ shift, onDeleted }: { shift: Shift; onDeleted: () => voi
                 <div className="min-w-0 flex-1">
                   <p className="font-semibold">{employee.fullName}</p>
                   <p className="text-xs text-muted-foreground">
-                    {visits > 0 ? `${plural(visits, 'previous visit')} at this customer` : 'No previous visits at this customer'}
+                    {visits > 0
+                      ? `${plural(visits, 'previous visit')} at this customer`
+                      : 'No previous visits at this customer'}
                   </p>
                 </div>
                 {familiarity && <Chip className="bg-secondary-soft text-secondary">{familiarity}</Chip>}
@@ -178,7 +180,9 @@ function ShiftDetails({ shift, onDeleted }: { shift: Shift; onDeleted: () => voi
           <section className="space-y-2">
             <h3 className="text-xs font-bold tracking-wide text-muted-foreground uppercase">Notes & instructions</h3>
             {shift.notes && <p className="text-sm">{shift.notes}</p>}
-            {location?.specialInstructions && <p className="text-sm text-muted-foreground">{location.specialInstructions}</p>}
+            {location?.specialInstructions && (
+              <p className="text-sm text-muted-foreground">{location.specialInstructions}</p>
+            )}
           </section>
         )}
       </div>

@@ -20,7 +20,10 @@ export function RejectedCandidates({ rejected }: { rejected: RejectedCandidate[]
                 <p className="text-sm font-semibold">{employee.fullName}</p>
                 <ul className="mt-1 space-y-1">
                   {issues.map((issue) => (
-                    <li key={issue.code + issue.message} className="flex items-start gap-1.5 text-xs text-danger-strong">
+                    <li
+                      key={issue.code + issue.message}
+                      className="flex items-start gap-1.5 text-xs text-danger-strong"
+                    >
                       <XCircle aria-hidden="true" className="mt-px size-3.5 shrink-0" />
                       {issue.message}
                     </li>

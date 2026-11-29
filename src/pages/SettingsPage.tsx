@@ -13,7 +13,10 @@ import { useAppStore } from '@/store/useAppStore'
 import type { AppSettings, ScoringWeights } from '@/types'
 
 const num = (label: string, min: number, max: number) =>
-  z.number({ error: `Enter ${label}.` }).min(min, `Minimum ${min}.`).max(max, `Maximum ${max}.`)
+  z
+    .number({ error: `Enter ${label}.` })
+    .min(min, `Minimum ${min}.`)
+    .max(max, `Maximum ${max}.`)
 
 const weight = num('a weight', 0, 100)
 
@@ -51,7 +54,11 @@ const WEIGHT_FIELDS: { key: keyof ScoringWeights; label: string; hint: string }[
   { key: 'customerContinuity', label: 'Customer continuity', hint: 'Regular or previous cleaner of this customer.' },
   { key: 'workloadBalance', label: 'Workload balance', hint: 'Fewer hours already scheduled this week.' },
   { key: 'skillMatch', label: 'Skill match', hint: 'Extra relevant skills beyond the required ones.' },
-  { key: 'previousLocationProximity', label: 'Previous location proximity', hint: 'Close to where the previous shift ends.' },
+  {
+    key: 'previousLocationProximity',
+    label: 'Previous location proximity',
+    hint: 'Close to where the previous shift ends.',
+  },
   { key: 'preferredWorkArea', label: 'Preferred work area', hint: 'Location is in the employee’s preferred area.' },
 ]
 
@@ -82,7 +89,10 @@ export function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" description="Travel costs, working-hour limits and matching weights. Changes apply immediately to all calculations." />
+      <PageHeader
+        title="Settings"
+        description="Travel costs, working-hour limits and matching weights. Changes apply immediately to all calculations."
+      />
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
         <section className="rounded-lg border bg-card p-5">
@@ -100,25 +110,56 @@ export function SettingsPage() {
         <section className="rounded-lg border bg-card p-5">
           <h2 className="text-base font-bold text-primary">Travel estimates</h2>
           <p className="mb-4 text-sm text-muted-foreground">
-            Estimated road distance = straight-line (Haversine) distance × road multiplier. This is an approximation, not a real route.
+            Estimated road distance = straight-line (Haversine) distance × road multiplier. This is an approximation,
+            not a real route.
           </p>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <FormField label="Cost per kilometre (EUR)" htmlFor="costPerKm" error={errors.costPerKm?.message} hint={`Default ${DEFAULT_SETTINGS.costPerKm}`}>
+            <FormField
+              label="Cost per kilometre (EUR)"
+              htmlFor="costPerKm"
+              error={errors.costPerKm?.message}
+              hint={`Default ${DEFAULT_SETTINGS.costPerKm}`}
+            >
               {numberField('costPerKm', '0.01')}
             </FormField>
-            <FormField label="Road distance multiplier" htmlFor="roadDistanceMultiplier" error={errors.roadDistanceMultiplier?.message} hint={`Default ${DEFAULT_SETTINGS.roadDistanceMultiplier}`}>
+            <FormField
+              label="Road distance multiplier"
+              htmlFor="roadDistanceMultiplier"
+              error={errors.roadDistanceMultiplier?.message}
+              hint={`Default ${DEFAULT_SETTINGS.roadDistanceMultiplier}`}
+            >
               {numberField('roadDistanceMultiplier', '0.05')}
             </FormField>
-            <FormField label="Average speed (km/h)" htmlFor="averageSpeedKmh" error={errors.averageSpeedKmh?.message} hint="Used for travel time.">
+            <FormField
+              label="Average speed (km/h)"
+              htmlFor="averageSpeedKmh"
+              error={errors.averageSpeedKmh?.message}
+              hint="Used for travel time."
+            >
               {numberField('averageSpeedKmh', '1')}
             </FormField>
-            <FormField label="Minimum travel buffer (min)" htmlFor="travelBufferMinutes" error={errors.travelBufferMinutes?.message} hint="Extra time required between shifts.">
+            <FormField
+              label="Minimum travel buffer (min)"
+              htmlFor="travelBufferMinutes"
+              error={errors.travelBufferMinutes?.message}
+              hint="Extra time required between shifts."
+            >
               {numberField('travelBufferMinutes', '5')}
             </FormField>
-            <FormField label="Max matching distance (km)" htmlFor="maxMatchingDistanceKm" error={errors.maxMatchingDistanceKm?.message} hint="Geographic score is 0 at this estimated distance.">
+            <FormField
+              label="Max matching distance (km)"
+              htmlFor="maxMatchingDistanceKm"
+              error={errors.maxMatchingDistanceKm?.message}
+              hint="Geographic score is 0 at this estimated distance."
+            >
               {numberField('maxMatchingDistanceKm', '1')}
             </FormField>
-            <FormField label="Default max weekly hours" htmlFor="defaultMaxWeeklyHours" error={errors.defaultMaxWeeklyHours?.message} hint="Pre-filled for new employees.">
+            <FormField
+              label="Default max weekly hours"
+              htmlFor="defaultMaxWeeklyHours"
+              error={errors.defaultMaxWeeklyHours?.message}
+              hint="Pre-filled for new employees."
+            >
               {numberField('defaultMaxWeeklyHours', '0.5')}
             </FormField>
           </div>
@@ -129,15 +170,29 @@ export function SettingsPage() {
             <div>
               <h2 className="text-base font-bold text-primary">Smart Replacement weights</h2>
               <p className="text-sm text-muted-foreground">
-                Only eligible candidates are scored. Availability, skills, certifications and conflicts are hard requirements.
+                Only eligible candidates are scored. Availability, skills, certifications and conflicts are hard
+                requirements.
               </p>
             </div>
-            <p className={cn('text-sm font-semibold', total === 100 ? 'text-success-strong' : 'text-danger-strong')}>Total: {total} %</p>
+            <p className={cn('text-sm font-semibold', total === 100 ? 'text-success-strong' : 'text-danger-strong')}>
+              Total: {total} %
+            </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {WEIGHT_FIELDS.map(({ key, label, hint }) => (
-              <FormField key={key} label={`${label} (%)`} htmlFor={key} hint={hint} error={errors.scoringWeights?.[key]?.message}>
-                <Input id={key} type="number" step="1" {...register(`scoringWeights.${key}`, { valueAsNumber: true })} />
+              <FormField
+                key={key}
+                label={`${label} (%)`}
+                htmlFor={key}
+                hint={hint}
+                error={errors.scoringWeights?.[key]?.message}
+              >
+                <Input
+                  id={key}
+                  type="number"
+                  step="1"
+                  {...register(`scoringWeights.${key}`, { valueAsNumber: true })}
+                />
               </FormField>
             ))}
           </div>
@@ -155,7 +210,11 @@ export function SettingsPage() {
           <Button type="button" variant="outline" disabled={!isDirty} onClick={() => reset(settings)}>
             Discard changes
           </Button>
-          <Button type="button" variant="ghost" onClick={() => reset({ ...DEFAULT_SETTINGS }, { keepDefaultValues: true })}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => reset({ ...DEFAULT_SETTINGS }, { keepDefaultValues: true })}
+          >
             Restore defaults
           </Button>
         </div>
@@ -164,7 +223,8 @@ export function SettingsPage() {
       <section className="mt-10 rounded-lg border border-danger/30 bg-card p-5">
         <h2 className="text-base font-bold text-primary">Demo data</h2>
         <p className="mb-4 text-sm text-muted-foreground">
-          Restore the original fictional data set. Brand colours are part of the theme (src/styles/brand-tokens.css) and are not user-editable.
+          Restore the original fictional data set. Brand colours are part of the theme (src/styles/brand-tokens.css) and
+          are not user-editable.
         </p>
         <ResetDemoDataButton />
       </section>

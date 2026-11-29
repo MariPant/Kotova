@@ -15,7 +15,12 @@ interface AssignReplacementButtonProps {
 }
 
 /** The manager must confirm: nothing is assigned automatically. */
-export function AssignReplacementButton({ candidate, result, onAssigned, size = 'default' }: AssignReplacementButtonProps) {
+export function AssignReplacementButton({
+  candidate,
+  result,
+  onAssigned,
+  size = 'default',
+}: AssignReplacementButtonProps) {
   const assignReplacement = useAppStore((s) => s.assignReplacement)
   const absent = useAppStore((s) => s.employees.find((e) => e.id === result.shift.employeeId))
   const currency = useAppStore((s) => s.settings.currency)
@@ -43,11 +48,14 @@ export function AssignReplacementButton({ candidate, result, onAssigned, size = 
             {location.name}, {formatDate(shift.date)} {shift.startTime}–{shift.endTime}
           </span>
           <span className="block">
-            {absent && shift.status === 'Needs Replacement' ? `${absent.fullName} will be removed from the shift. ` : ''}
+            {absent && shift.status === 'Needs Replacement'
+              ? `${absent.fullName} will be removed from the shift. `
+              : ''}
             The shift becomes Confirmed, related incidents are resolved and the change is recorded in the Activity Log.
           </span>
           <span className="block font-medium text-foreground">
-            Score {candidate.totalScore.toFixed(1)} · {candidate.familiarity} · est. {formatKm(candidate.travel.trip.estimatedRoadKm)} /{' '}
+            Score {candidate.totalScore.toFixed(1)} · {candidate.familiarity} · est.{' '}
+            {formatKm(candidate.travel.trip.estimatedRoadKm)} /{' '}
             {formatCurrency(candidate.travel.trip.estimatedCost, currency)}
           </span>
         </span>

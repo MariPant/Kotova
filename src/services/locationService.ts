@@ -10,7 +10,10 @@ export function getLocationDeleteBlockers(locationId: string, shifts: Shift[]): 
 
 /** Default values for a new shift at this location (preferred time + usual duration). */
 export function shiftDefaultsFromLocation(location: Location) {
-  const end = Math.min(timeToMinutes(location.preferredStartTime) + location.cleaningDurationMinutes, LAST_MINUTE_OF_DAY)
+  const end = Math.min(
+    timeToMinutes(location.preferredStartTime) + location.cleaningDurationMinutes,
+    LAST_MINUTE_OF_DAY,
+  )
   return {
     startTime: location.preferredStartTime,
     endTime: minutesToTime(end),

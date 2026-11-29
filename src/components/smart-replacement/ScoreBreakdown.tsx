@@ -38,7 +38,9 @@ export function ScoreBreakdown({ candidate, weights }: { candidate: Candidate; w
               </td>
               <td className="py-1.5 text-right tabular-nums">{candidate.scores[key].toFixed(0)}</td>
               <td className="py-1.5 text-right text-muted-foreground tabular-nums">{weights[key]} %</td>
-              <td className="py-1.5 text-right font-semibold tabular-nums">{candidate.contributions[key].toFixed(1)}</td>
+              <td className="py-1.5 text-right font-semibold tabular-nums">
+                {candidate.contributions[key].toFixed(1)}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -47,7 +49,9 @@ export function ScoreBreakdown({ candidate, weights }: { candidate: Candidate; w
             <td colSpan={3} className="pt-2 font-semibold">
               Total score
             </td>
-            <td className="pt-2 text-right font-heading text-lg font-extrabold text-primary tabular-nums">{candidate.totalScore.toFixed(1)}</td>
+            <td className="pt-2 text-right font-heading text-lg font-extrabold text-primary tabular-nums">
+              {candidate.totalScore.toFixed(1)}
+            </td>
           </tr>
         </tfoot>
       </table>

@@ -49,11 +49,7 @@ export function getWeeklyHours(employeeId: string, shifts: Shift[], date: DateKe
   return shifts
     .filter(
       (s) =>
-        s.employeeId === employeeId &&
-        s.id !== excludeShiftId &&
-        countsAsWork(s) &&
-        s.date >= start &&
-        s.date <= end,
+        s.employeeId === employeeId && s.id !== excludeShiftId && countsAsWork(s) && s.date >= start && s.date <= end,
     )
     .reduce((sum, s) => sum + shiftHours(s), 0)
 }
@@ -71,9 +67,7 @@ export function getPreviousAssignments(employeeId: string, shifts: Shift[]): Shi
 /** Upcoming (not completed) shifts of the employee, soonest first. */
 export function getUpcomingAssignments(employeeId: string, shifts: Shift[], now: Date): Shift[] {
   return shifts
-    .filter(
-      (s) => s.employeeId === employeeId && s.status !== 'Completed' && combineDateTime(s.date, s.endTime) > now,
-    )
+    .filter((s) => s.employeeId === employeeId && s.status !== 'Completed' && combineDateTime(s.date, s.endTime) > now)
     .sort(byDateTime)
 }
 

@@ -143,12 +143,24 @@ export function validateAssignment(draft: ShiftDraft, employee: Employee, ctx: S
     const previousLocation = previous && ctx.locations.find((l) => l.id === previous.locationId)
     if (previous && previousLocation) {
       const gap = timeToMinutes(draft.startTime) - timeToMinutes(previous.endTime)
-      checkTravel(previousLocation, location, gap, 'TRAVEL_FROM_PREVIOUS', `Cannot arrive in time from the previous shift (ends ${previous.endTime})`)
+      checkTravel(
+        previousLocation,
+        location,
+        gap,
+        'TRAVEL_FROM_PREVIOUS',
+        `Cannot arrive in time from the previous shift (ends ${previous.endTime})`,
+      )
     }
     const nextLocation = next && ctx.locations.find((l) => l.id === next.locationId)
     if (next && nextLocation) {
       const gap = timeToMinutes(next.startTime) - timeToMinutes(draft.endTime)
-      checkTravel(location, nextLocation, gap, 'TRAVEL_TO_NEXT', `Cannot reach the next shift in time (starts ${next.startTime})`)
+      checkTravel(
+        location,
+        nextLocation,
+        gap,
+        'TRAVEL_TO_NEXT',
+        `Cannot reach the next shift in time (starts ${next.startTime})`,
+      )
     }
   }
 

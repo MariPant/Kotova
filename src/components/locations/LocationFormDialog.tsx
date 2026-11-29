@@ -4,13 +4,25 @@ import { toast } from 'sonner'
 import { CheckboxGroup, FormField, NativeSelect } from '@/components/common/FormField'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { AREA_CENTERS } from '@/data/areas'
 import { useAppStore } from '@/store/useAppStore'
 import { AREAS, CERTIFICATIONS, CLEANING_TYPES, PRIORITIES, SKILLS, type Location } from '@/types'
-import { fromLocationFormValues, locationFormSchema, toLocationFormValues, type LocationFormValues } from './locationFormSchema'
+import {
+  fromLocationFormValues,
+  locationFormSchema,
+  toLocationFormValues,
+  type LocationFormValues,
+} from './locationFormSchema'
 
 interface LocationFormDialogProps {
   open: boolean
@@ -24,7 +36,9 @@ export function LocationFormDialog({ open, onOpenChange, location }: LocationFor
       <DialogContent className="max-h-[90vh] overflow-y-auto bg-card sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-primary">{location ? `Edit ${location.name}` : 'Add location'}</DialogTitle>
-          <DialogDescription>Customer and site details. Required skills are copied to new shifts at this location.</DialogDescription>
+          <DialogDescription>
+            Customer and site details. Required skills are copied to new shifts at this location.
+          </DialogDescription>
         </DialogHeader>
         <LocationForm location={location} onDone={() => onOpenChange(false)} />
       </DialogContent>
@@ -111,8 +125,17 @@ function LocationForm({ location, onDone }: { location?: Location; onDone: () =>
             ))}
           </NativeSelect>
         </FormField>
-        <FormField label="Cleaning duration (minutes)" htmlFor="duration" error={errors.cleaningDurationMinutes?.message}>
-          <Input id="duration" type="number" step="15" {...register('cleaningDurationMinutes', { valueAsNumber: true })} />
+        <FormField
+          label="Cleaning duration (minutes)"
+          htmlFor="duration"
+          error={errors.cleaningDurationMinutes?.message}
+        >
+          <Input
+            id="duration"
+            type="number"
+            step="15"
+            {...register('cleaningDurationMinutes', { valueAsNumber: true })}
+          />
         </FormField>
         <FormField label="Preferred start time" htmlFor="preferredStartTime" error={errors.preferredStartTime?.message}>
           <Input id="preferredStartTime" type="time" {...register('preferredStartTime')} />
@@ -123,7 +146,9 @@ function LocationForm({ location, onDone }: { location?: Location; onDone: () =>
         <Controller
           control={control}
           name="requiredSkills"
-          render={({ field }) => <CheckboxGroup idPrefix="loc-skill" options={SKILLS} value={field.value} onChange={field.onChange} />}
+          render={({ field }) => (
+            <CheckboxGroup idPrefix="loc-skill" options={SKILLS} value={field.value} onChange={field.onChange} />
+          )}
         />
       </FormField>
       <FormField label="Required certifications">
@@ -131,7 +156,13 @@ function LocationForm({ location, onDone }: { location?: Location; onDone: () =>
           control={control}
           name="requiredCertifications"
           render={({ field }) => (
-            <CheckboxGroup idPrefix="loc-cert" options={CERTIFICATIONS} value={field.value} onChange={field.onChange} columns={1} />
+            <CheckboxGroup
+              idPrefix="loc-cert"
+              options={CERTIFICATIONS}
+              value={field.value}
+              onChange={field.onChange}
+              columns={1}
+            />
           )}
         />
       </FormField>

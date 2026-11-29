@@ -4,7 +4,14 @@ import { toast } from 'sonner'
 import { CheckboxGroup, FormField, NativeSelect } from '@/components/common/FormField'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { AREA_CENTERS } from '@/data/areas'
 import { useAppStore } from '@/store/useAppStore'
@@ -29,7 +36,9 @@ export function EmployeeFormDialog({ open, onOpenChange, employee }: EmployeeFor
       <DialogContent className="max-h-[90vh] overflow-y-auto bg-card sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-primary">{employee ? `Edit ${employee.fullName}` : 'Add employee'}</DialogTitle>
-          <DialogDescription>Skills, certifications and availability are used to validate every assignment.</DialogDescription>
+          <DialogDescription>
+            Skills, certifications and availability are used to validate every assignment.
+          </DialogDescription>
         </DialogHeader>
         {/* The form is only mounted while the dialog is open, so it always starts from fresh values. */}
         <EmployeeForm employee={employee} onDone={() => onOpenChange(false)} />
@@ -111,7 +120,12 @@ function EmployeeForm({ employee, onDone }: { employee?: Employee; onDone: () =>
           </Button>
         </div>
         <FormField label="Maximum weekly hours" htmlFor="maxWeeklyHours" error={errors.maxWeeklyHours?.message}>
-          <Input id="maxWeeklyHours" type="number" step="0.5" {...register('maxWeeklyHours', { valueAsNumber: true })} />
+          <Input
+            id="maxWeeklyHours"
+            type="number"
+            step="0.5"
+            {...register('maxWeeklyHours', { valueAsNumber: true })}
+          />
         </FormField>
         <div className="flex items-end pb-2">
           <Controller
@@ -142,7 +156,13 @@ function EmployeeForm({ employee, onDone }: { employee?: Employee; onDone: () =>
           control={control}
           name="certifications"
           render={({ field }) => (
-            <CheckboxGroup idPrefix="cert" options={CERTIFICATIONS} value={field.value} onChange={field.onChange} columns={1} />
+            <CheckboxGroup
+              idPrefix="cert"
+              options={CERTIFICATIONS}
+              value={field.value}
+              onChange={field.onChange}
+              columns={1}
+            />
           )}
         />
       </FormField>
@@ -166,7 +186,11 @@ function EmployeeForm({ employee, onDone }: { employee?: Employee; onDone: () =>
               name={`availability.${day}.enabled`}
               render={({ field }) => (
                 <label htmlFor={`avail-${day}`} className="flex items-center gap-2 text-sm">
-                  <Checkbox id={`avail-${day}`} checked={field.value} onCheckedChange={(c) => field.onChange(c === true)} />
+                  <Checkbox
+                    id={`avail-${day}`}
+                    checked={field.value}
+                    onCheckedChange={(c) => field.onChange(c === true)}
+                  />
                   {WEEKDAY_LABELS[day]}
                 </label>
               )}

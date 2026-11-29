@@ -83,13 +83,19 @@ describe('scoring', () => {
   })
 
   it('reacts to the weights in Settings (more continuity -> Sanna first)', () => {
-    data.settings.scoringWeights = { ...data.settings.scoringWeights, customerContinuity: 30, previousLocationProximity: 0 }
+    data.settings.scoringWeights = {
+      ...data.settings.scoringWeights,
+      customerContinuity: 30,
+      previousLocationProximity: 0,
+    }
     const reweighted = findReplacementCandidates('sh-09', data)!
     expect(reweighted.recommended?.employee.id).toBe('emp-05')
   })
 
   it('is deterministic (no random scores)', () => {
-    expect(findReplacementCandidates('sh-09', createDemoData(NOW))).toEqual(findReplacementCandidates('sh-09', createDemoData(NOW)))
+    expect(findReplacementCandidates('sh-09', createDemoData(NOW))).toEqual(
+      findReplacementCandidates('sh-09', createDemoData(NOW)),
+    )
   })
 
   it('puts an eligible regular cleaner first, even with a lower score', () => {
@@ -113,7 +119,8 @@ describe('scoring', () => {
 })
 
 describe('sortCandidates', () => {
-  const order = (mode: Parameters<typeof sortCandidates>[1]) => sortCandidates(result.candidates, mode).map((c) => c.employee.id)
+  const order = (mode: Parameters<typeof sortCandidates>[1]) =>
+    sortCandidates(result.candidates, mode).map((c) => c.employee.id)
 
   it('sorts by lowest travel cost and shortest distance', () => {
     expect(order('Lowest Travel Cost')[0]).toBe('emp-07')

@@ -12,7 +12,12 @@ const STYLES: Record<FamiliarityLevel, { icon: typeof Star; className: string }>
 export function FamiliarityBadge({ level }: { level: FamiliarityLevel }) {
   const { icon: Icon, className } = STYLES[level]
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold whitespace-nowrap', className)}>
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
+        className,
+      )}
+    >
       <Icon aria-hidden="true" className="size-3" />
       {level}
     </span>

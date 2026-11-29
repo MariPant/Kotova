@@ -58,7 +58,7 @@ export function selectData(state: AppState): AppData {
   }
 }
 
-const ok = <T,>(value: T): ActionResult<T> => ({ ok: true, value })
+const ok = <T>(value: T): ActionResult<T> => ({ ok: true, value })
 const fail = (errors: string[]): { ok: false; errors: string[] } => ({ ok: false, errors })
 
 /**
@@ -130,7 +130,12 @@ export function createAppStore(repository: DataRepository, clock: () => Date = (
         const shift: Shift = { ...candidate, id, status: normalizeShiftStatus(candidate, previous) }
         const where = describeShift(shift, locationOf(shift.locationId))
         const logs: ActivityInput[] = [
-          { action: 'Shift Updated', description: `Shift updated: ${where}.`, employeeId: shift.employeeId, locationId: shift.locationId },
+          {
+            action: 'Shift Updated',
+            description: `Shift updated: ${where}.`,
+            employeeId: shift.employeeId,
+            locationId: shift.locationId,
+          },
         ]
         if (previous.employeeId !== shift.employeeId && shift.employeeId) {
           logs.push({
@@ -176,7 +181,8 @@ export function createAppStore(repository: DataRepository, clock: () => Date = (
           const rejection = result.rejected.find((r) => r.employee.id === employeeId)
           return fail(rejection ? rejection.issues.map((i) => i.message) : ['Employee is not an eligible candidate.'])
         }
-        if (candidate.isCurrentAssignee) return fail([`${candidate.employee.fullName} is already assigned to this shift.`])
+        if (candidate.isCurrentAssignee)
+          return fail([`${candidate.employee.fullName} is already assigned to this shift.`])
 
         const { shift, location } = result
         const previousEmployeeId = shift.employeeId

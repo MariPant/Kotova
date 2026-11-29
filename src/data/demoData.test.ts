@@ -58,7 +58,12 @@ describe.each([
   it('contains the main scenario: regular cleaner Anna is sick on the next Monday', () => {
     const shift = data.shifts.find((s) => s.id === 'sh-09') as Shift
     expect(weekdayOf(shift.date)).toBe('mon')
-    expect(shift).toMatchObject({ employeeId: 'emp-01', startTime: '07:00', endTime: '12:00', status: 'Needs Replacement' })
+    expect(shift).toMatchObject({
+      employeeId: 'emp-01',
+      startTime: '07:00',
+      endTime: '12:00',
+      status: 'Needs Replacement',
+    })
     expect(shift.requiredSkills).toEqual(['Office Cleaning', 'Floor Care'])
     expect(data.locations.find((l) => l.id === shift.locationId)?.regularCleanerId).toBe('emp-01')
 

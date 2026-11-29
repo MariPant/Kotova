@@ -66,4 +66,3 @@ export function nextMondayAfter(today: Date): Date {
 export function addDaysToKey(date: DateKey, days: number): DateKey {
   return toDateKey(addDays(fromDateKey(date), days))
 }
-

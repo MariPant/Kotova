@@ -69,7 +69,10 @@ export function EmployeesPage() {
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search aria-hidden="true" className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search
+            aria-hidden="true"
+            className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             aria-label="Search employees"
             placeholder="Search by name or skill"
@@ -78,13 +81,23 @@ export function EmployeesPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <NativeSelect aria-label="Filter by status" className="sm:w-44" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+        <NativeSelect
+          aria-label="Filter by status"
+          className="sm:w-44"
+          value={statusFilter}
+          onChange={(e) => setStatusFilter(e.target.value)}
+        >
           <option value="all">All statuses</option>
           {EMPLOYEE_STATUSES.map((s) => (
             <option key={s}>{s}</option>
           ))}
         </NativeSelect>
-        <NativeSelect aria-label="Filter by home area" className="sm:w-44" value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)}>
+        <NativeSelect
+          aria-label="Filter by home area"
+          className="sm:w-44"
+          value={areaFilter}
+          onChange={(e) => setAreaFilter(e.target.value)}
+        >
           <option value="all">All areas</option>
           {AREAS.map((a) => (
             <option key={a}>{a}</option>
@@ -141,7 +154,8 @@ export function EmployeesPage() {
                     </TableCell>
                     <TableCell>
                       <p className="text-sm tabular-nums">
-                        {formatHours(weekHours)} <span className="text-muted-foreground">/ {formatHours(employee.maxWeeklyHours)}</span>
+                        {formatHours(weekHours)}{' '}
+                        <span className="text-muted-foreground">/ {formatHours(employee.maxWeeklyHours)}</span>
                       </p>
                       <div className="mt-1 h-1.5 w-24 rounded-full bg-muted" aria-hidden="true">
                         <div

@@ -50,12 +50,15 @@ function LocationDetails({ location, onDeleted }: { location: Location; onDelete
   const employeeOf = (id: string | null) => employees.find((e) => e.id === id)
   const regular = employeeOf(location.regularCleanerId)
   const atLocation = shifts.filter((s) => s.locationId === location.id)
-  const upcoming = atLocation.filter((s) => s.status !== 'Completed' && combineDateTime(s.date, s.endTime) > now).sort(byDateTime)
+  const upcoming = atLocation
+    .filter((s) => s.status !== 'Completed' && combineDateTime(s.date, s.endTime) > now)
+    .sort(byDateTime)
 
   // Who has cleaned here before (customer familiarity), most visits first.
   const visitCounts = new Map<string, number>()
   for (const s of atLocation) {
-    if (s.status === 'Completed' && s.employeeId) visitCounts.set(s.employeeId, (visitCounts.get(s.employeeId) ?? 0) + 1)
+    if (s.status === 'Completed' && s.employeeId)
+      visitCounts.set(s.employeeId, (visitCounts.get(s.employeeId) ?? 0) + 1)
   }
   const familiar = [...visitCounts.entries()].sort((a, b) => b[1] - a[1])
   const assignedUpcoming = [...new Set(upcoming.map((s) => s.employeeId).filter((id): id is string => id !== null))]

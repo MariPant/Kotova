@@ -2,7 +2,14 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { FormField, NativeSelect } from '@/components/common/FormField'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { useAppStore } from '@/store/useAppStore'
@@ -35,7 +42,15 @@ export function AbsenceDialog({ employee, open, onOpenChange, defaultType = 'Sic
   )
 }
 
-function AbsenceForm({ employee, defaultType, onDone }: { employee: Employee; defaultType: AbsenceType; onDone: () => void }) {
+function AbsenceForm({
+  employee,
+  defaultType,
+  onDone,
+}: {
+  employee: Employee
+  defaultType: AbsenceType
+  onDone: () => void
+}) {
   const addAbsence = useAppStore((s) => s.addAbsence)
   const today = toDateKey(new Date())
   const [type, setType] = useState<AbsenceType>(defaultType)
@@ -53,7 +68,10 @@ function AbsenceForm({ employee, defaultType, onDone }: { employee: Employee; de
     }
     const count = result.value.affectedShifts.length
     toast.success(`${employee.fullName}: ${type} registered`, {
-      description: count > 0 ? `${plural(count, 'shift')} now need${count === 1 ? 's' : ''} a replacement.` : 'No upcoming shifts were affected.',
+      description:
+        count > 0
+          ? `${plural(count, 'shift')} now need${count === 1 ? 's' : ''} a replacement.`
+          : 'No upcoming shifts were affected.',
     })
     onDone()
   }

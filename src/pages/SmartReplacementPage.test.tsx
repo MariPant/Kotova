@@ -41,7 +41,10 @@ describe('Smart Replacement page (main scenario)', () => {
     const dialog = screen.getByRole('alertdialog')
     await user.click(within(dialog).getByRole('button', { name: 'Assign replacement' }))
 
-    expect(useAppStore.getState().shifts.find((s) => s.id === 'sh-09')).toMatchObject({ employeeId: 'emp-07', status: 'Confirmed' })
+    expect(useAppStore.getState().shifts.find((s) => s.id === 'sh-09')).toMatchObject({
+      employeeId: 'emp-07',
+      status: 'Confirmed',
+    })
     expect(screen.getByRole('status')).toHaveTextContent('Johanna Koskinen now covers this shift')
   })
 
@@ -50,6 +53,8 @@ describe('Smart Replacement page (main scenario)', () => {
     renderAt('/replacement/sh-09')
     await user.click(screen.getByRole('button', { name: /Sanna Lehtonen/ }))
     const details = screen.getByRole('region', { name: 'Details for Sanna Lehtonen' })
-    expect(within(details).getByText('Previously worked at this customer location (1 completed visit).')).toBeInTheDocument()
+    expect(
+      within(details).getByText('Previously worked at this customer location (1 completed visit).'),
+    ).toBeInTheDocument()
   })
 })

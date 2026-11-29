@@ -61,12 +61,25 @@ interface CheckboxGroupProps<T extends string> {
 }
 
 /** Multi-select as a list of checkboxes (skills, certifications, areas). */
-export function CheckboxGroup<T extends string>({ options, value, onChange, idPrefix, columns = 2 }: CheckboxGroupProps<T>) {
+export function CheckboxGroup<T extends string>({
+  options,
+  value,
+  onChange,
+  idPrefix,
+  columns = 2,
+}: CheckboxGroupProps<T>) {
   const toggle = (option: T, checked: boolean) =>
     onChange(checked ? [...value, option] : value.filter((v) => v !== option))
 
   return (
-    <div className={cn('grid gap-2', columns === 1 && 'grid-cols-1', columns === 2 && 'sm:grid-cols-2', columns === 3 && 'sm:grid-cols-3')}>
+    <div
+      className={cn(
+        'grid gap-2',
+        columns === 1 && 'grid-cols-1',
+        columns === 2 && 'sm:grid-cols-2',
+        columns === 3 && 'sm:grid-cols-3',
+      )}
+    >
       {options.map((option) => {
         const id = `${idPrefix}-${option.replace(/\W+/g, '-')}`
         return (

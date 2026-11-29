@@ -44,7 +44,8 @@ export function createDemoIncidents(ctx: DemoContext): Incident[] {
       id: 'inc-03',
       type: 'Schedule Conflict',
       title: 'Clinic window cleaning has no cleaner',
-      description: 'The window cleaning visit at Järvenpää Health Clinic is still unassigned. Timo is fully booked that day.',
+      description:
+        'The window cleaning visit at Järvenpää Health Clinic is still unassigned. Timo is fully booked that day.',
       employeeId: null,
       locationId: 'loc-07',
       shiftId: 'sh-24',

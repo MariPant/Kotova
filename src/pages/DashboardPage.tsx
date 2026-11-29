@@ -56,16 +56,34 @@ export function DashboardPage() {
   const employeeOf = (id: string | null) => data.employees.find((e) => e.id === id)
   const locationOf = (id: string | null) => data.locations.find((l) => l.id === id)
   const openShift = (shift: Shift) => navigate(`/schedule?view=day&date=${shift.date}&shift=${shift.id}`)
-  const absent = [...view.availability['Sick Leave'], ...view.availability['On Vacation'], ...view.availability.Unavailable]
+  const absent = [
+    ...view.availability['Sick Leave'],
+    ...view.availability['On Vacation'],
+    ...view.availability.Unavailable,
+  ]
 
   return (
     <>
-      <PageHeader title="Dashboard" description={`${format(now, 'EEEE')} ${formatDate(now)} — today’s cleaning operations at a glance.`} />
+      <PageHeader
+        title="Dashboard"
+        description={`${format(now, 'EEEE')} ${formatDate(now)} — today’s cleaning operations at a glance.`}
+      />
 
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
         <StatCard label="Total Employees" value={view.stats.totalEmployees} icon={Users} to="/employees" />
-        <StatCard label="Available Employees" value={view.stats.availableEmployees} icon={UserCheck} to="/employees" hint={`${absent.length} absent today`} />
-        <StatCard label="Today’s Shifts" value={view.stats.todaysShifts} icon={CalendarDays} to={`/schedule?view=day&date=${thisWeek}`} />
+        <StatCard
+          label="Available Employees"
+          value={view.stats.availableEmployees}
+          icon={UserCheck}
+          to="/employees"
+          hint={`${absent.length} absent today`}
+        />
+        <StatCard
+          label="Today’s Shifts"
+          value={view.stats.todaysShifts}
+          icon={CalendarDays}
+          to={`/schedule?view=day&date=${thisWeek}`}
+        />
         <StatCard
           label="Unassigned Shifts"
           value={view.stats.unassignedShifts}
@@ -74,21 +92,37 @@ export function DashboardPage() {
           attention={view.stats.unassignedShifts > 0}
           hint={view.stats.unassignedShifts > 0 ? 'Need a cleaner' : 'All covered'}
         />
-        <StatCard label="Active Incidents" value={view.stats.activeIncidents} icon={TriangleAlert} to="/incidents" attention={view.stats.activeIncidents > 0} />
+        <StatCard
+          label="Active Incidents"
+          value={view.stats.activeIncidents}
+          icon={TriangleAlert}
+          to="/incidents"
+          attention={view.stats.activeIncidents > 0}
+        />
         <StatCard label="Completed Tasks" value={view.stats.completedTasks} icon={CheckCircle2} to="/activity" />
       </div>
 
       <div className="mb-6 grid gap-6 xl:grid-cols-3">
-        <Panel title="Urgent Issues" description="Replacements, unassigned shifts (next 7 days) and overdue or high-priority incidents." className="xl:col-span-2">
+        <Panel
+          title="Urgent Issues"
+          description="Replacements, unassigned shifts (next 7 days) and overdue or high-priority incidents."
+          className="xl:col-span-2"
+        >
           <UrgentIssues issues={view.urgent} employeeOf={employeeOf} locationOf={locationOf} />
         </Panel>
 
-        <Panel title="Employee Availability" description="Status right now" link={{ to: '/employees', label: 'Employees' }}>
+        <Panel
+          title="Employee Availability"
+          description="Status right now"
+          link={{ to: '/employees', label: 'Employees' }}
+        >
           <ul className="mb-4 grid grid-cols-2 gap-2">
             {EMPLOYEE_STATUSES.map((status) => (
               <li key={status} className="flex items-center justify-between rounded-md bg-muted px-3 py-2">
                 <EmployeeStatusBadge status={status} />
-                <span className="font-heading text-lg font-bold text-primary tabular-nums">{view.availability[status].length}</span>
+                <span className="font-heading text-lg font-bold text-primary tabular-nums">
+                  {view.availability[status].length}
+                </span>
               </li>
             ))}
           </ul>
@@ -112,7 +146,14 @@ export function DashboardPage() {
           ) : (
             <div className="space-y-2">
               {view.today.map((s) => (
-                <ShiftRow key={s.id} shift={s} hideDate location={locationOf(s.locationId)} employee={employeeOf(s.employeeId)} onClick={() => openShift(s)} />
+                <ShiftRow
+                  key={s.id}
+                  shift={s}
+                  hideDate
+                  location={locationOf(s.locationId)}
+                  employee={employeeOf(s.employeeId)}
+                  onClick={() => openShift(s)}
+                />
               ))}
             </div>
           )}
@@ -123,7 +164,13 @@ export function DashboardPage() {
           ) : (
             <div className="space-y-2">
               {view.upcoming.map((s) => (
-                <ShiftRow key={s.id} shift={s} location={locationOf(s.locationId)} employee={employeeOf(s.employeeId)} onClick={() => openShift(s)} />
+                <ShiftRow
+                  key={s.id}
+                  shift={s}
+                  location={locationOf(s.locationId)}
+                  employee={employeeOf(s.employeeId)}
+                  onClick={() => openShift(s)}
+                />
               ))}
             </div>
           )}
@@ -159,7 +206,9 @@ export function DashboardPage() {
         <ol className="divide-y">
           {data.activityLog.slice(0, 6).map((entry) => (
             <li key={entry.id} className="flex flex-col gap-0.5 py-2 first:pt-0 last:pb-0 sm:flex-row sm:gap-4">
-              <span className="w-36 shrink-0 text-xs text-muted-foreground tabular-nums">{formatDateTime(entry.timestamp)}</span>
+              <span className="w-36 shrink-0 text-xs text-muted-foreground tabular-nums">
+                {formatDateTime(entry.timestamp)}
+              </span>
               <span className="w-44 shrink-0 text-sm font-semibold text-primary">
                 <CalendarCheck aria-hidden="true" className="mr-1 inline size-3.5 text-secondary" />
                 {entry.action}

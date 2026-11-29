@@ -18,7 +18,10 @@ export function WorkloadChart({ rows }: { rows: WorkloadRow[] }) {
 
   return (
     <div>
-      <div className="mb-1 grid grid-cols-[8.5rem_1fr_5.5rem] gap-3 text-[11px] text-muted-foreground" aria-hidden="true">
+      <div
+        className="mb-1 grid grid-cols-[8.5rem_1fr_5.5rem] gap-3 text-[11px] text-muted-foreground"
+        aria-hidden="true"
+      >
         <span />
         <div className="relative h-4">
           {ticks.map((t) => (
@@ -36,27 +39,45 @@ export function WorkloadChart({ rows }: { rows: WorkloadRow[] }) {
             <li key={employee.id}>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <div className="grid cursor-default grid-cols-[8.5rem_1fr_5.5rem] items-center gap-3 rounded px-0.5 py-0.5 hover:bg-muted/70" tabIndex={0}>
+                  <div
+                    className="grid cursor-default grid-cols-[8.5rem_1fr_5.5rem] items-center gap-3 rounded px-0.5 py-0.5 hover:bg-muted/70"
+                    tabIndex={0}
+                  >
                     <span className="truncate text-sm">{employee.fullName}</span>
                     <div className="relative h-3 rounded-sm bg-muted">
                       {/* Recessive grid lines */}
                       {ticks.slice(1).map((t) => (
-                        <span key={t} aria-hidden="true" className="absolute inset-y-0 w-px bg-border" style={{ left: pct(t) }} />
+                        <span
+                          key={t}
+                          aria-hidden="true"
+                          className="absolute inset-y-0 w-px bg-border"
+                          style={{ left: pct(t) }}
+                        />
                       ))}
                       {/* Bar: anchored to the baseline, rounded data end */}
-                      <div className="absolute inset-y-0 left-0 rounded-r-[4px] bg-secondary" style={{ width: pct(hours) }} />
+                      <div
+                        className="absolute inset-y-0 left-0 rounded-r-[4px] bg-secondary"
+                        style={{ width: pct(hours) }}
+                      />
                       {/* Weekly limit marker */}
-                      <span aria-hidden="true" className="absolute -inset-y-0.5 w-0.5 rounded bg-primary" style={{ left: pct(maxHours) }} />
+                      <span
+                        aria-hidden="true"
+                        className="absolute -inset-y-0.5 w-0.5 rounded bg-primary"
+                        style={{ left: pct(maxHours) }}
+                      />
                     </div>
                     <span className="flex items-center justify-end gap-1 text-sm tabular-nums">
-                      {nearLimit && <AlertTriangle aria-label="Near weekly limit" className="size-3.5 text-warning-strong" />}
+                      {nearLimit && (
+                        <AlertTriangle aria-label="Near weekly limit" className="size-3.5 text-warning-strong" />
+                      )}
                       {formatHours(hours)}
                       <span className="text-muted-foreground">/ {maxHours}</span>
                     </span>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent side="top">
-                  {employee.fullName}: {formatHours(hours)} scheduled of {formatHours(maxHours)} ({Math.round((hours / maxHours) * 100)} %)
+                  {employee.fullName}: {formatHours(hours)} scheduled of {formatHours(maxHours)} (
+                  {Math.round((hours / maxHours) * 100)} %)
                   {nearLimit ? ' — near the weekly limit' : ''}
                 </TooltipContent>
               </Tooltip>

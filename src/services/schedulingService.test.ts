@@ -48,7 +48,13 @@ describe('validateAssignment on the main scenario (Pasila, Mon 07:00–12:00)', 
 describe('availability', () => {
   it('rejects a day off', () => {
     // Elina works Mon–Thu only; scenario Monday + 4 = Friday.
-    const friday: ShiftDraft = { ...scenarioShift(), id: undefined, date: '2026-12-04', startTime: '09:00', endTime: '10:00' }
+    const friday: ShiftDraft = {
+      ...scenarioShift(),
+      id: undefined,
+      date: '2026-12-04',
+      startTime: '09:00',
+      endTime: '10:00',
+    }
     expect(validateAssignment(friday, employee('emp-09'), data).map((i) => i.code)).toContain('NOT_WORKING_DAY')
   })
 })
@@ -60,9 +66,24 @@ describe('travel feasibility between consecutive shifts', () => {
 
   function setup(nextLocation: Location) {
     data.locations.push(nextLocation)
-    const shiftA: Shift = { ...scenarioShift(), id: 'A', employeeId: 'emp-05', status: 'Confirmed', startTime: '07:00', endTime: '10:00' }
+    const shiftA: Shift = {
+      ...scenarioShift(),
+      id: 'A',
+      employeeId: 'emp-05',
+      status: 'Confirmed',
+      startTime: '07:00',
+      endTime: '10:00',
+    }
     data.shifts = [shiftA]
-    const shiftB: ShiftDraft = { ...shiftA, id: undefined, locationId: nextLocation.id, startTime: '10:30', endTime: '13:00', requiredSkills: [], requiredCertifications: [] }
+    const shiftB: ShiftDraft = {
+      ...shiftA,
+      id: undefined,
+      locationId: nextLocation.id,
+      startTime: '10:30',
+      endTime: '13:00',
+      requiredSkills: [],
+      requiredCertifications: [],
+    }
     return shiftB
   }
 

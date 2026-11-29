@@ -5,7 +5,14 @@ import { Controller, useForm, useWatch } from 'react-hook-form'
 import { toast } from 'sonner'
 import { CheckboxGroup, FormField, NativeSelect } from '@/components/common/FormField'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { shiftDefaultsFromLocation } from '@/services/locationService'
@@ -32,7 +39,8 @@ export function ShiftFormDialog({ open, onOpenChange, shift, defaultDate }: Shif
         <DialogHeader>
           <DialogTitle className="text-primary">{shift ? 'Edit shift' : 'New shift'}</DialogTitle>
           <DialogDescription>
-            The assignment is checked live: availability, skills, certifications, overlaps, travel time and weekly hours.
+            The assignment is checked live: availability, skills, certifications, overlaps, travel time and weekly
+            hours.
           </DialogDescription>
         </DialogHeader>
         <ShiftForm shift={shift} defaultDate={defaultDate} onDone={() => onOpenChange(false)} />
@@ -93,7 +101,9 @@ function ShiftForm({ shift, defaultDate, onDone }: { shift?: Shift; defaultDate?
   }
 
   const onSubmit = (formValues: ShiftFormValues) => {
-    const result = shift ? updateShift(shift.id, toShiftDraft(formValues, shift.id)) : createShift(toShiftDraft(formValues))
+    const result = shift
+      ? updateShift(shift.id, toShiftDraft(formValues, shift.id))
+      : createShift(toShiftDraft(formValues))
     if (!result.ok) {
       setSaveErrors(result.errors)
       return
@@ -125,7 +135,12 @@ function ShiftForm({ shift, defaultDate, onDone }: { shift?: Shift; defaultDate?
           <FormField label="Start" htmlFor="startTime" error={errors.startTime?.message}>
             <Input id="startTime" type="time" {...register('startTime')} />
           </FormField>
-          <FormField label="End" htmlFor="endTime" error={errors.endTime?.message} hint={hours !== null ? `Duration ${formatHours(hours)}` : undefined}>
+          <FormField
+            label="End"
+            htmlFor="endTime"
+            error={errors.endTime?.message}
+            hint={hours !== null ? `Duration ${formatHours(hours)}` : undefined}
+          >
             <Input id="endTime" type="time" {...register('endTime')} />
           </FormField>
         </div>
@@ -163,7 +178,9 @@ function ShiftForm({ shift, defaultDate, onDone }: { shift?: Shift; defaultDate?
           <Controller
             control={control}
             name="requiredSkills"
-            render={({ field }) => <CheckboxGroup idPrefix="shift-skill" options={SKILLS} value={field.value} onChange={field.onChange} />}
+            render={({ field }) => (
+              <CheckboxGroup idPrefix="shift-skill" options={SKILLS} value={field.value} onChange={field.onChange} />
+            )}
           />
         </FormField>
         <FormField label="Required certifications">
@@ -171,7 +188,13 @@ function ShiftForm({ shift, defaultDate, onDone }: { shift?: Shift; defaultDate?
             control={control}
             name="requiredCertifications"
             render={({ field }) => (
-              <CheckboxGroup idPrefix="shift-cert" options={CERTIFICATIONS} value={field.value} onChange={field.onChange} columns={1} />
+              <CheckboxGroup
+                idPrefix="shift-cert"
+                options={CERTIFICATIONS}
+                value={field.value}
+                onChange={field.onChange}
+                columns={1}
+              />
             )}
           />
         </FormField>
@@ -188,7 +211,9 @@ function ShiftForm({ shift, defaultDate, onDone }: { shift?: Shift; defaultDate?
         ) : !values.employeeId ? (
           <p className="text-sm text-muted-foreground">No employee selected — the shift will be saved as Open.</p>
         ) : values.status === 'Needs Replacement' ? (
-          <p className="text-sm text-muted-foreground">Waiting for a replacement — assignment checks run when a new employee is chosen.</p>
+          <p className="text-sm text-muted-foreground">
+            Waiting for a replacement — assignment checks run when a new employee is chosen.
+          </p>
         ) : issues.length === 0 ? (
           <p className="flex items-start gap-2 text-sm font-medium text-success-strong">
             <CheckCircle2 aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

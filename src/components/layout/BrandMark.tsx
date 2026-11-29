@@ -12,7 +12,9 @@ export function BrandMark() {
         KW
       </div>
       <div className="leading-tight">
-        <p className="font-heading text-sm font-extrabold tracking-[0.06em] whitespace-nowrap text-white">KOTOVA WORKFORCE</p>
+        <p className="font-heading text-sm font-extrabold tracking-[0.06em] whitespace-nowrap text-white">
+          KOTOVA WORKFORCE
+        </p>
         <p className="text-xs text-white/65">Smart Cleaning Operations</p>
       </div>
     </div>

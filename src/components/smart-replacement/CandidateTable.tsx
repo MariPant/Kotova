@@ -18,7 +18,15 @@ interface CandidateTableProps {
 }
 
 /** Comparison table: Employee | Distance | Travel Cost | Availability | Skills | Customer Familiarity | Score */
-export function CandidateTable({ candidates, sortMode, onSortChange, selectedId, onSelect, recommendedId, currency }: CandidateTableProps) {
+export function CandidateTable({
+  candidates,
+  sortMode,
+  onSortChange,
+  selectedId,
+  onSelect,
+  recommendedId,
+  currency,
+}: CandidateTableProps) {
   return (
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -71,16 +79,24 @@ export function CandidateTable({ candidates, sortMode, onSortChange, selectedId,
                       <span>
                         <span className="block font-semibold text-primary">{c.employee.fullName}</span>
                         <span className="block text-xs text-muted-foreground">
-                          {c.employee.id === recommendedId ? 'Recommended' : c.isCurrentAssignee ? 'Currently assigned' : c.employee.homeArea}
+                          {c.employee.id === recommendedId
+                            ? 'Recommended'
+                            : c.isCurrentAssignee
+                              ? 'Currently assigned'
+                              : c.employee.homeArea}
                         </span>
                       </span>
                     </button>
                   </TableCell>
                   <TableCell className="text-right tabular-nums">
                     {formatKm(c.travel.trip.estimatedRoadKm)}
-                    <span className="block text-xs text-muted-foreground">{c.travel.origin.kind === 'home' ? 'from home' : 'from prev. shift'}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {c.travel.origin.kind === 'home' ? 'from home' : 'from prev. shift'}
+                    </span>
                   </TableCell>
-                  <TableCell className="text-right font-medium tabular-nums">{formatCurrency(c.travel.trip.estimatedCost, currency)}</TableCell>
+                  <TableCell className="text-right font-medium tabular-nums">
+                    {formatCurrency(c.travel.trip.estimatedCost, currency)}
+                  </TableCell>
                   <TableCell>
                     <span className="inline-flex items-center gap-1 text-sm text-success-strong">
                       <Check aria-hidden="true" className="size-3.5" /> Full shift
@@ -93,13 +109,17 @@ export function CandidateTable({ candidates, sortMode, onSortChange, selectedId,
                     <span className="inline-flex items-center gap-1 text-sm text-success-strong">
                       <Check aria-hidden="true" className="size-3.5" /> All required
                     </span>
-                    {c.extraSkills.length > 0 && <span className="block text-xs text-muted-foreground">+{c.extraSkills.join(', ')}</span>}
+                    {c.extraSkills.length > 0 && (
+                      <span className="block text-xs text-muted-foreground">+{c.extraSkills.join(', ')}</span>
+                    )}
                   </TableCell>
                   <TableCell>
                     <FamiliarityBadge level={c.familiarity} />
                   </TableCell>
                   <TableCell className="text-right">
-                    <span className="font-heading text-lg font-extrabold text-primary tabular-nums">{c.totalScore.toFixed(1)}</span>
+                    <span className="font-heading text-lg font-extrabold text-primary tabular-nums">
+                      {c.totalScore.toFixed(1)}
+                    </span>
                   </TableCell>
                 </TableRow>
               )
@@ -108,7 +128,8 @@ export function CandidateTable({ candidates, sortMode, onSortChange, selectedId,
         </Table>
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
-        Distances are estimates: straight-line distance × road multiplier (not actual routes). Click a row to see the full explanation.
+        Distances are estimates: straight-line distance × road multiplier (not actual routes). Click a row to see the
+        full explanation.
       </p>
     </div>
   )

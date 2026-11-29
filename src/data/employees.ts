@@ -192,7 +192,13 @@ export function createDemoEmployees(ctx: DemoContext): Employee[] {
       certifications: ['Occupational Safety Card'],
       availability: weekly(MON_FRI, '06:00', '16:00'),
       absences: [
-        { id: 'abs-02', type: 'On Vacation', from: addDaysToKey(D, -10), to: addDaysToKey(D, 6), note: 'Annual leave.' },
+        {
+          id: 'abs-02',
+          type: 'On Vacation',
+          from: addDaysToKey(D, -10),
+          to: addDaysToKey(D, 6),
+          note: 'Annual leave.',
+        },
       ],
       maxWeeklyHours: 37.5,
       homeAddress: 'Matinkatu 20, 02230 Espoo',

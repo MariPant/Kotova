@@ -30,7 +30,9 @@ export function getDashboardStats(data: AppData, now: Date): DashboardStats {
       return status === 'Available' || status === 'Working'
     }).length,
     todaysShifts: data.shifts.filter((s) => s.date === today).length,
-    unassignedShifts: data.shifts.filter((s) => (s.employeeId === null || s.status === 'Needs Replacement') && isUpcoming(s, now)).length,
+    unassignedShifts: data.shifts.filter(
+      (s) => (s.employeeId === null || s.status === 'Needs Replacement') && isUpcoming(s, now),
+    ).length,
     activeIncidents: data.incidents.filter(isActiveIncident).length,
     completedTasks: data.shifts.filter((s) => s.status === 'Completed').length,
   }
@@ -44,12 +46,23 @@ export function getTodaysShifts(shifts: Shift[], now: Date): Shift[] {
 /** Next shifts after today. */
 export function getUpcomingShifts(shifts: Shift[], now: Date, limit = 6): Shift[] {
   const today = toDateKey(now)
-  return shifts.filter((s) => s.date > today && s.status !== 'Completed').sort(byDateTime).slice(0, limit)
+  return shifts
+    .filter((s) => s.date > today && s.status !== 'Completed')
+    .sort(byDateTime)
+    .slice(0, limit)
 }
 
-export function getAvailabilitySummary(employees: Employee[], shifts: Shift[], now: Date): Record<EmployeeStatus, Employee[]> {
-  const summary = Object.fromEntries(EMPLOYEE_STATUSES.map((s) => [s, [] as Employee[]])) as Record<EmployeeStatus, Employee[]>
-  for (const employee of employees.filter((e) => e.active)) summary[getEmployeeStatus(employee, shifts, now)].push(employee)
+export function getAvailabilitySummary(
+  employees: Employee[],
+  shifts: Shift[],
+  now: Date,
+): Record<EmployeeStatus, Employee[]> {
+  const summary = Object.fromEntries(EMPLOYEE_STATUSES.map((s) => [s, [] as Employee[]])) as Record<
+    EmployeeStatus,
+    Employee[]
+  >
+  for (const employee of employees.filter((e) => e.active))
+    summary[getEmployeeStatus(employee, shifts, now)].push(employee)
   return summary
 }
 
@@ -82,7 +95,12 @@ export function getUrgentIssues(data: AppData, now: Date): UrgentIssue[] {
     const overdue = isOverdue(incident, now)
     if (overdue || incident.priority === 'High' || incident.priority === 'Critical') {
       // Overdue incidents first (sort key "0..."), then by deadline.
-      issues.push({ kind: 'incident', incident, overdue, sortKey: overdue ? `0 ${incident.deadline}` : incident.deadline.replace('T', ' ') })
+      issues.push({
+        kind: 'incident',
+        incident,
+        overdue,
+        sortKey: overdue ? `0 ${incident.deadline}` : incident.deadline.replace('T', ' '),
+      })
     }
   }
 
@@ -103,7 +121,11 @@ export interface WorkloadRow {
 export function getWeeklyWorkload(data: AppData, weekDate: string): WorkloadRow[] {
   return data.employees
     .filter((e) => e.active)
-    .map((employee) => ({ employee, hours: getWeeklyHours(employee.id, data.shifts, weekDate), maxHours: employee.maxWeeklyHours }))
+    .map((employee) => ({
+      employee,
+      hours: getWeeklyHours(employee.id, data.shifts, weekDate),
+      maxHours: employee.maxWeeklyHours,
+    }))
     .sort((a, b) => b.hours - a.hours || a.employee.fullName.localeCompare(b.employee.fullName))
 }
 
@@ -132,7 +154,12 @@ export function getTravelOverview(data: AppData, weekDate: string, top = 3): Tra
     const location = data.locations.find((l) => l.id === shift.locationId)
     if (!employee || !location) continue
     const origin = getTravelOrigin(employee, shift, data.shifts, data.locations)
-    rows.push({ shift, employee, fromLabel: origin.label, travel: estimateTravel(origin.coordinates, location.coordinates, data.settings) })
+    rows.push({
+      shift,
+      employee,
+      fromLabel: origin.label,
+      travel: estimateTravel(origin.coordinates, location.coordinates, data.settings),
+    })
   }
   const totalRoadKm = rows.reduce((sum, r) => sum + r.travel.estimatedRoadKm, 0)
   const totalCost = rows.reduce((sum, r) => sum + r.travel.estimatedCost, 0)

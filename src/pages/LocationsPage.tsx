@@ -38,7 +38,9 @@ export function LocationsPage() {
       .map((location) => ({
         location,
         nextVisit: shifts
-          .filter((s) => s.locationId === location.id && s.status !== 'Completed' && combineDateTime(s.date, s.endTime) > now)
+          .filter(
+            (s) => s.locationId === location.id && s.status !== 'Completed' && combineDateTime(s.date, s.endTime) > now,
+          )
           .sort(byDateTime)[0],
         regular: employees.find((e) => e.id === location.regularCleanerId),
       }))
@@ -58,7 +60,10 @@ export function LocationsPage() {
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row">
         <div className="relative flex-1">
-          <Search aria-hidden="true" className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Search
+            aria-hidden="true"
+            className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+          />
           <Input
             aria-label="Search locations"
             placeholder="Search by customer, site or address"
@@ -67,13 +72,23 @@ export function LocationsPage() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        <NativeSelect aria-label="Filter by area" className="sm:w-44" value={areaFilter} onChange={(e) => setAreaFilter(e.target.value)}>
+        <NativeSelect
+          aria-label="Filter by area"
+          className="sm:w-44"
+          value={areaFilter}
+          onChange={(e) => setAreaFilter(e.target.value)}
+        >
           <option value="all">All areas</option>
           {AREAS.map((a) => (
             <option key={a}>{a}</option>
           ))}
         </NativeSelect>
-        <NativeSelect aria-label="Filter by cleaning type" className="sm:w-52" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+        <NativeSelect
+          aria-label="Filter by cleaning type"
+          className="sm:w-52"
+          value={typeFilter}
+          onChange={(e) => setTypeFilter(e.target.value)}
+        >
           <option value="all">All cleaning types</option>
           {CLEANING_TYPES.map((t) => (
             <option key={t}>{t}</option>

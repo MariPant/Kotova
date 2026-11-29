@@ -27,7 +27,17 @@ const shiftsOn = (shifts: Shift[], date: DateKey) =>
   shifts.filter((s) => s.date === date).sort((a, b) => a.startTime.localeCompare(b.startTime))
 
 /** Compact shift card used in the week view. */
-function ShiftCard({ shift, employee, location, onOpen }: { shift: Shift; employee?: Employee; location?: Location; onOpen: () => void }) {
+function ShiftCard({
+  shift,
+  employee,
+  location,
+  onOpen,
+}: {
+  shift: Shift
+  employee?: Employee
+  location?: Location
+  onOpen: () => void
+}) {
   return (
     <button
       type="button"
@@ -44,7 +54,9 @@ function ShiftCard({ shift, employee, location, onOpen }: { shift: Shift; employ
       <p className={cn('truncate', employee ? 'text-muted-foreground' : 'font-semibold text-danger-strong')}>
         {employee?.fullName ?? 'Unassigned'}
       </p>
-      {shift.status === 'Needs Replacement' && <p className="mt-0.5 font-semibold text-danger-strong">Needs replacement</p>}
+      {shift.status === 'Needs Replacement' && (
+        <p className="mt-0.5 font-semibold text-danger-strong">Needs replacement</p>
+      )}
     </button>
   )
 }
@@ -52,7 +64,9 @@ function ShiftCard({ shift, employee, location, onOpen }: { shift: Shift; employ
 export function DayView({ date, ...props }: CalendarProps & { date: DateKey }) {
   const dayShifts = shiftsOn(props.shifts, date)
   if (dayShifts.length === 0) {
-    return <EmptyState icon={CalendarX} title="No shifts on this day" description="Create a shift or change the filters." />
+    return (
+      <EmptyState icon={CalendarX} title="No shifts on this day" description="Create a shift or change the filters." />
+    )
   }
   return (
     <ol className="space-y-2">
@@ -133,7 +147,11 @@ export function WeekView({ date, ...props }: CalendarProps & { date: DateKey }) 
 
 const MAX_CHIPS = 3
 
-export function MonthView({ date, onSelectDay, ...props }: CalendarProps & { date: DateKey; onSelectDay: (day: DateKey) => void }) {
+export function MonthView({
+  date,
+  onSelectDay,
+  ...props
+}: CalendarProps & { date: DateKey; onSelectDay: (day: DateKey) => void }) {
   const month = fromDateKey(date)
   const first = startOfWeek(startOfMonth(month), { weekStartsOn: 1 })
   const last = endOfWeek(endOfMonth(month), { weekStartsOn: 1 })
@@ -174,11 +192,16 @@ export function MonthView({ date, onSelectDay, ...props }: CalendarProps & { dat
                 >
                   {fromDateKey(day).getDate()}
                 </span>
-                {needsAttention && <span className="inline-block size-2 rounded-full bg-danger" title="Needs attention" />}
+                {needsAttention && (
+                  <span className="inline-block size-2 rounded-full bg-danger" title="Needs attention" />
+                )}
               </span>
               <div className="mt-1 hidden space-y-0.5 sm:block">
                 {dayShifts.slice(0, MAX_CHIPS).map((s) => (
-                  <p key={s.id} className={cn('truncate rounded border-l-2 bg-muted px-1 text-[11px]', STATUS_BORDER[s.status])}>
+                  <p
+                    key={s.id}
+                    className={cn('truncate rounded border-l-2 bg-muted px-1 text-[11px]', STATUS_BORDER[s.status])}
+                  >
                     {s.startTime} {props.locationOf(s.locationId)?.name}
                   </p>
                 ))}
@@ -186,7 +209,9 @@ export function MonthView({ date, onSelectDay, ...props }: CalendarProps & { dat
                   <p className="text-[11px] text-muted-foreground">+{dayShifts.length - MAX_CHIPS} more</p>
                 )}
               </div>
-              {dayShifts.length > 0 && <p className="mt-1 text-[11px] text-muted-foreground sm:hidden">{dayShifts.length}</p>}
+              {dayShifts.length > 0 && (
+                <p className="mt-1 text-[11px] text-muted-foreground sm:hidden">{dayShifts.length}</p>
+              )}
             </button>
           )
         })}

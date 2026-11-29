@@ -24,12 +24,21 @@ export function StatCard({ label, value, icon: Icon, to, attention, hint }: Stat
     >
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">{label}</p>
-        <span className={cn('flex size-8 items-center justify-center rounded-md', attention ? 'bg-danger/10' : 'bg-secondary-soft')}>
+        <span
+          className={cn(
+            'flex size-8 items-center justify-center rounded-md',
+            attention ? 'bg-danger/10' : 'bg-secondary-soft',
+          )}
+        >
           <Icon aria-hidden="true" className={cn('size-4', attention ? 'text-danger-strong' : 'text-secondary')} />
         </span>
       </div>
       <p className="mt-2 font-heading text-3xl font-extrabold text-primary tabular-nums">{value}</p>
-      {hint && <p className={cn('mt-0.5 text-xs', attention ? 'font-semibold text-danger-strong' : 'text-muted-foreground')}>{hint}</p>}
+      {hint && (
+        <p className={cn('mt-0.5 text-xs', attention ? 'font-semibold text-danger-strong' : 'text-muted-foreground')}>
+          {hint}
+        </p>
+      )}
     </Link>
   )
 }

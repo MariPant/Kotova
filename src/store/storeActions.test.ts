@@ -29,7 +29,11 @@ describe('shift actions', () => {
     const result = state().createShift(newShift())
     expect(result.ok).toBe(true)
     expect(state().shifts).toHaveLength(25)
-    expect(state().activityLog.slice(0, 2).map((e) => e.action)).toEqual(['Employee Assigned', 'Shift Created'])
+    expect(
+      state()
+        .activityLog.slice(0, 2)
+        .map((e) => e.action),
+    ).toEqual(['Employee Assigned', 'Shift Created'])
     expect(repo.saved?.shifts).toHaveLength(25)
   })
 
@@ -146,7 +150,9 @@ describe('assignReplacement (Smart Replacement confirmation)', () => {
   it('updates workloads, because they are derived from shifts', () => {
     const { state } = setup()
     state().assignReplacement('sh-09', 'emp-05') // Sanna, 5 h
-    const sanna = state().shifts.filter((s) => s.employeeId === 'emp-05' && s.date >= '2026-11-30' && s.date <= '2026-12-06')
+    const sanna = state().shifts.filter(
+      (s) => s.employeeId === 'emp-05' && s.date >= '2026-11-30' && s.date <= '2026-12-06',
+    )
     expect(sanna.map((s) => s.id).sort()).toEqual(['sh-09', 'sh-21'])
   })
 
