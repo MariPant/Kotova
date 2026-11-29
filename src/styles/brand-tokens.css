@@ -35,6 +35,10 @@
   --warning: #e9a23b;
   --danger: #dc5353;
   --info: var(--brand-secondary);
+  /* darker text variants of the status colours, readable on their 10–15 % tinted backgrounds */
+  --success-strong: #0d7a4e;
+  --warning-strong: #8a5a10;
+  --danger-strong: #b22f2f;
 
   /* ---- Typography (extracted: kotova.fi uses Nunito Sans + Roboto) ---- */
   --font-heading: 'Nunito Sans', ui-sans-serif, system-ui, sans-serif;

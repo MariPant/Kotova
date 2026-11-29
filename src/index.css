@@ -40,6 +40,11 @@
   --color-danger: var(--danger);
   --color-destructive: var(--danger);
   --color-info: var(--info);
+  --color-success-strong: var(--success-strong);
+  --color-warning-strong: var(--warning-strong);
+  --color-danger-strong: var(--danger-strong);
+  --color-primary-deep: var(--brand-primary-deep);
+  --color-brand-logo: var(--brand-logo-navy);
 
   --font-heading: var(--font-heading);
   --font-sans: var(--font-body);
