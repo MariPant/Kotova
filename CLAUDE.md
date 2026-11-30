@@ -56,3 +56,12 @@ next Monday, so the scenario week's workloads are identical on any weekday. The 
 skill/cert, travel infeasible, weekly limit, ...). `src/data/demoData.test.ts` guards those invariants — keep it
 passing when editing seed data. Changing the `AppData` shape requires bumping `SCHEMA_VERSION` (old LocalStorage
 data is then ignored).
+
+## Maps
+
+Leaflet + React Leaflet with free OpenStreetMap tiles (`src/components/map`). Map data is prepared by pure functions in
+`src/services/mapService.ts`; components only draw it. `BaseMap` shows a notice when tiles fail and an error-boundary
+fallback when the map cannot render, so pages never depend on the map. Marker colours come from CSS classes in
+`map.css` (brand tokens). Pass `className` as a component prop, not inside `pathOptions` (react-leaflet applies
+`pathOptions` via `setStyle`, which ignores `className`), and change the `key` when the class must change.
+Journey lines are straight lines and must be labelled as estimates, never as road routes.

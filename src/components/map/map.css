@@ -1,0 +1,56 @@
+/*
+ * Map styling. Leaflet draws markers and lines as SVG paths; the classes below
+ * (passed via pathOptions.className) colour them with the brand tokens.
+ */
+@import 'leaflet/dist/leaflet.css';
+
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--surface-muted); /* visible when tiles cannot be loaded */
+}
+
+.map-location {
+  fill: var(--brand-primary);
+  stroke: var(--brand-white);
+}
+.map-location-attention {
+  fill: var(--danger);
+  stroke: var(--brand-white);
+}
+.map-home {
+  fill: var(--brand-secondary);
+  stroke: var(--brand-white);
+}
+.map-working {
+  fill: none;
+  stroke: var(--success);
+}
+.map-target {
+  fill: var(--danger);
+  stroke: var(--brand-white);
+}
+.map-candidate {
+  fill: var(--brand-tint);
+  stroke: var(--brand-secondary);
+}
+.map-candidate-selected {
+  fill: var(--brand-secondary);
+  stroke: var(--brand-white);
+}
+.map-next {
+  fill: var(--text-secondary);
+  stroke: var(--brand-white);
+}
+.map-journey {
+  stroke: var(--brand-secondary);
+  stroke-dasharray: 8 6;
+}
+.map-journey-next {
+  stroke: var(--text-secondary);
+  stroke-dasharray: 4 6;
+}
+
+/* Calmer base map so the brand-coloured markers stand out. */
+.leaflet-tile-pane {
+  filter: saturate(0.35) contrast(0.95);
+}

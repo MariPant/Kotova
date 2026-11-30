@@ -11,6 +11,7 @@ import { StatCard } from '@/components/dashboard/StatCard'
 import { TravelCostOverview } from '@/components/dashboard/TravelCostOverview'
 import { UrgentIssues } from '@/components/dashboard/UrgentIssues'
 import { WorkloadChart } from '@/components/dashboard/WorkloadChart'
+import { OperationsMap } from '@/components/map/OperationsMap'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useNow } from '@/hooks/useNow'
 import {
@@ -176,6 +177,15 @@ export function DashboardPage() {
           )}
         </Panel>
       </div>
+
+      <Panel
+        title="Operations Map"
+        description="Customer locations, employee homes and who is working right now. Click a legend item to hide it."
+        link={{ to: '/locations', label: 'Locations' }}
+        className="mb-6"
+      >
+        <OperationsMap data={data} />
+      </Panel>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-heading text-lg font-bold text-primary">

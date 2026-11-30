@@ -48,6 +48,8 @@ export interface CandidateTravel {
   fromPrevious: TravelEstimate | null
   /** Distance to the next shift location that day, if any. */
   toNext: TravelEstimate | null
+  /** Where the employee goes after this shift that day (for the map). */
+  nextLocation: Location | null
 }
 
 export interface Candidate {
@@ -146,7 +148,7 @@ function buildCandidate(employee: Employee, shift: Shift, location: Location, da
     contributions: weightedContributions(scores, settings.scoringWeights),
     familiarity,
     previousVisits,
-    travel: { origin, trip, fromHome, fromPrevious, toNext },
+    travel: { origin, trip, fromHome, fromPrevious, toNext, nextLocation: nextLocation ?? null },
     weeklyHoursBefore,
     weeklyHoursAfter: weeklyHoursBefore + shiftHours(shift),
     extraSkills,

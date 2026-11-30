@@ -10,6 +10,7 @@ import { AssignReplacementButton } from '@/components/smart-replacement/AssignRe
 import { CandidateDetails } from '@/components/smart-replacement/CandidateDetails'
 import { CandidateTable } from '@/components/smart-replacement/CandidateTable'
 import { RejectedCandidates } from '@/components/smart-replacement/RejectedCandidates'
+import { ReplacementMap } from '@/components/map/ReplacementMap'
 import { Button } from '@/components/ui/button'
 import { useNow } from '@/hooks/useNow'
 import { byDateTime, findAbsenceOn } from '@/services/employeeService'
@@ -247,6 +248,12 @@ function ReplacementForShift({ shiftId }: { shiftId: string }) {
               recommendedId={recommended?.employee.id ?? null}
               currency={currency}
             />
+            <section aria-label="Map" className="rounded-lg border bg-card p-4">
+              <h2 className="mb-3 text-base font-bold text-primary">
+                Map{selected ? ` — ${selected.employee.fullName}’s estimated journey` : ''}
+              </h2>
+              <ReplacementMap location={location} candidates={sorted} selected={selected} onSelect={setSelectedId} />
+            </section>
             {selected && (
               <div>
                 <CandidateDetails

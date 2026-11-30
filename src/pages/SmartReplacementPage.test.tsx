@@ -57,4 +57,12 @@ describe('Smart Replacement page (main scenario)', () => {
       within(details).getByText('Previously worked at this customer location (1 completed visit).'),
     ).toBeInTheDocument()
   })
+
+  it('shows the map with the estimated-journey disclaimer', () => {
+    renderAt('/replacement/sh-09')
+    const map = screen.getByRole('region', { name: 'Map' })
+    expect(within(map).getByText(/Johanna Koskinen’s estimated journey/)).toBeInTheDocument()
+    expect(within(map).getByText(/not real road routes/)).toBeInTheDocument()
+    expect(within(map).getByRole('list', { name: 'Map legend' })).toBeInTheDocument()
+  })
 })
