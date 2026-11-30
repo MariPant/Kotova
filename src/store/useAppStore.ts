@@ -2,12 +2,12 @@ import { create } from 'zustand'
 import { createDemoData } from '@/data/demoData'
 import { applyAbsence, describeAbsence, validateAbsence, type AbsenceInput } from '@/services/absenceService'
 import { createActivityEntry, prependActivity, type ActivityInput } from '@/services/activityService'
-import { describeShift } from '@/services/incidentService'
+import { describeIncidentChanges, describeShift, type IncidentInput } from '@/services/incidentService'
 import { getLocationDeleteBlockers } from '@/services/locationService'
 import { describeReplacement, findReplacementCandidates, type Candidate } from '@/services/replacementService'
 import { normalizeShiftStatus, validateShift, type ShiftDraft } from '@/services/schedulingService'
 import { createLocalStorageRepository, type DataRepository } from '@/services/storageService'
-import type { ActivityLogEntry, AppData, AppSettings, Employee, Location, Shift } from '@/types'
+import type { ActivityLogEntry, AppData, AppSettings, Employee, Incident, Location, Shift } from '@/types'
 import { createId } from '@/utils/idUtils'
 
 /** Result of an action that can be rejected by business rules. */
@@ -41,6 +41,10 @@ export interface AppState extends AppData {
   createLocation: (input: LocationInput) => Location
   updateLocation: (id: string, input: LocationInput) => void
   deleteLocation: (id: string) => ActionResult
+
+  createIncident: (input: IncidentInput) => Incident
+  /** Edit, change status, reassign or resolve. Incidents are never deleted — they are Cancelled (audit trail). */
+  updateIncident: (id: string, input: IncidentInput) => void
 
   updateSettings: (settings: AppSettings) => void
 }
@@ -342,6 +346,34 @@ export function createAppStore(repository: DataRepository, clock: () => Date = (
           }),
         })
         return ok(undefined)
+      },
+
+      // ---------- Incidents ----------
+
+      createIncident: (input) => {
+        const incident: Incident = { ...input, id: createId('inc'), createdAt: clock().toISOString() }
+        set((state) => ({
+          incidents: [incident, ...state.incidents],
+          activityLog: withLog(state.activityLog, {
+            action: 'Incident Created',
+            description: `Incident "${incident.title}" created with priority ${incident.priority}, assigned to ${incident.assignedManager}.`,
+            employeeId: incident.employeeId,
+            locationId: incident.locationId,
+          }),
+        }))
+        return incident
+      },
+
+      updateIncident: (id, input) => {
+        const state = get()
+        const previous = state.incidents.find((i) => i.id === id)
+        if (!previous) return
+        const logs = describeIncidentChanges(previous, input)
+        if (logs.length === 0) return // nothing changed -> no empty log entries
+        set({
+          incidents: state.incidents.map((i) => (i.id === id ? { ...input, id, createdAt: previous.createdAt } : i)),
+          activityLog: withLog(state.activityLog, ...logs),
+        })
       },
 
       // ---------- Settings ----------

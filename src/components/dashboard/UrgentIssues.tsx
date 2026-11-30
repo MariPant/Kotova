@@ -46,7 +46,7 @@ export function UrgentIssues({ issues, employeeOf, locationOf }: UrgentIssuesPro
                 )}
                 <PriorityBadge priority={incident.priority} />
                 <Button size="sm" variant="outline" asChild>
-                  <Link to="/incidents">Open</Link>
+                  <Link to={`/incidents?incident=${incident.id}`}>Open</Link>
                 </Button>
               </div>
             </li>

@@ -162,3 +162,47 @@ describe('assignReplacement (Smart Replacement confirmation)', () => {
     expect(state().assignReplacement('sh-09', 'emp-07').ok).toBe(false)
   })
 })
+
+describe('incident actions', () => {
+  const incidentInput = () => ({
+    type: 'Urgent Cleaning Request' as const,
+    title: 'Spilled paint in the lobby',
+    description: '',
+    employeeId: null,
+    locationId: 'loc-05',
+    shiftId: null,
+    priority: 'High' as const,
+    deadline: new Date(2026, 10, 29, 15, 0).toISOString(),
+    assignedManager: 'Heidi Aalto',
+    status: 'Open' as const,
+  })
+
+  it('creates an incident with the store clock, logs it and persists it', () => {
+    const { state, repo } = setup()
+    const incident = state().createIncident(incidentInput())
+    expect(incident.createdAt).toBe(NOW.toISOString())
+    expect(state().incidents[0]).toEqual(incident)
+    expect(state().activityLog[0]).toMatchObject({ action: 'Incident Created', locationId: 'loc-05' })
+    expect(repo.load()?.incidents[0]?.id).toBe(incident.id)
+  })
+
+  it('reassigns and resolves with dedicated log entries', () => {
+    const { state } = setup()
+    const { id, createdAt: _c, ...input } = state().incidents.find((i) => i.id === 'inc-02')!
+    state().updateIncident(id, { ...input, assignedManager: 'Heidi Aalto' })
+    expect(state().activityLog[0]?.action).toBe('Task Reassigned')
+
+    state().updateIncident(id, { ...input, assignedManager: 'Heidi Aalto', status: 'Resolved' })
+    const updated = state().incidents.find((i) => i.id === id)
+    expect(updated).toMatchObject({ status: 'Resolved', assignedManager: 'Heidi Aalto', createdAt: _c })
+    expect(state().activityLog[0]?.action).toBe('Incident Resolved')
+  })
+
+  it('does not write a log entry when nothing changed', () => {
+    const { state } = setup()
+    const before = state().activityLog.length
+    const { id, createdAt: _c, ...input } = state().incidents[0]!
+    state().updateIncident(id, input)
+    expect(state().activityLog).toHaveLength(before)
+  })
+})
