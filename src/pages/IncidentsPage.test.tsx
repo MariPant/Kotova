@@ -1,22 +1,13 @@
-import { render, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
-import { App } from '@/App'
 import { useAppStore } from '@/store/useAppStore'
-
-function renderAt(path: string) {
-  return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
+import { renderApp } from '@/test/renderApp'
 
 describe('Tasks & Incidents page', () => {
   beforeEach(() => useAppStore.getState().resetDemoData())
 
-  it('lists active incidents, highlights the overdue one and offers Smart Replacement for the absence', () => {
-    renderAt('/incidents')
+  it('lists active incidents, highlights the overdue one and offers Smart Replacement for the absence', async () => {
+    await renderApp('/incidents')
     const list = screen.getByRole('list', { name: 'Incidents' })
     expect(within(list).getAllByRole('listitem')).toHaveLength(4) // resolved one is hidden by default
 
@@ -33,7 +24,7 @@ describe('Tasks & Incidents page', () => {
 
   it('filters by the overdue tile', async () => {
     const user = userEvent.setup()
-    renderAt('/incidents')
+    await renderApp('/incidents')
     await user.click(screen.getByRole('button', { name: /^Overdue/ }))
     const list = screen.getByRole('list', { name: 'Incidents' })
     expect(within(list).getAllByRole('listitem')).toHaveLength(1)
@@ -41,7 +32,7 @@ describe('Tasks & Incidents page', () => {
 
   it('creates an incident through the form and logs it', async () => {
     const user = userEvent.setup()
-    renderAt('/incidents')
+    await renderApp('/incidents')
     await user.click(screen.getByRole('button', { name: /new incident/i }))
     const dialog = screen.getByRole('dialog')
     await user.click(within(dialog).getByRole('button', { name: /create incident/i }))
@@ -57,7 +48,7 @@ describe('Tasks & Incidents page', () => {
 
   it('resolves an incident only after confirmation', async () => {
     const user = userEvent.setup()
-    renderAt('/incidents?incident=inc-02')
+    await renderApp('/incidents?incident=inc-02')
     const sheet = screen.getByRole('dialog')
     await user.click(within(sheet).getByRole('button', { name: /resolve/i }))
     expect(useAppStore.getState().incidents.find((i) => i.id === 'inc-02')?.status).toBe('Open')
@@ -73,7 +64,7 @@ describe('Activity Log page', () => {
 
   it('shows the audit trail and filters it by action', async () => {
     const user = userEvent.setup()
-    renderAt('/activity')
+    await renderApp('/activity')
     expect(screen.getByText('Demo data restored to the original data set.')).toBeInTheDocument()
 
     await user.selectOptions(screen.getByLabelText('Action'), 'Demo Data Reset')

@@ -1,15 +1,24 @@
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { TooltipProvider } from '@/components/ui/tooltip'
-import { ActivityLogPage } from '@/pages/ActivityLogPage'
-import { DashboardPage } from '@/pages/DashboardPage'
-import { EmployeesPage } from '@/pages/EmployeesPage'
-import { IncidentsPage } from '@/pages/IncidentsPage'
-import { LocationsPage } from '@/pages/LocationsPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
-import { SchedulePage } from '@/pages/SchedulePage'
-import { SettingsPage } from '@/pages/SettingsPage'
-import { SmartReplacementPage } from '@/pages/SmartReplacementPage'
+
+/*
+ * Code splitting: each page is a separate JS file, downloaded the first time it is opened.
+ * Heavy libraries (e.g. Leaflet) are then only loaded by the pages that use them.
+ * The pages use named exports, so `lazy` gets a small `{ default: ... }` adapter.
+ */
+const DashboardPage = lazy(() => import('@/pages/DashboardPage').then((m) => ({ default: m.DashboardPage })))
+const SchedulePage = lazy(() => import('@/pages/SchedulePage').then((m) => ({ default: m.SchedulePage })))
+const EmployeesPage = lazy(() => import('@/pages/EmployeesPage').then((m) => ({ default: m.EmployeesPage })))
+const LocationsPage = lazy(() => import('@/pages/LocationsPage').then((m) => ({ default: m.LocationsPage })))
+const IncidentsPage = lazy(() => import('@/pages/IncidentsPage').then((m) => ({ default: m.IncidentsPage })))
+const SmartReplacementPage = lazy(() =>
+  import('@/pages/SmartReplacementPage').then((m) => ({ default: m.SmartReplacementPage })),
+)
+const ActivityLogPage = lazy(() => import('@/pages/ActivityLogPage').then((m) => ({ default: m.ActivityLogPage })))
+const SettingsPage = lazy(() => import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })))
 
 /**
  * Route table. Paths must match NAV_ITEMS in components/layout/navigation.ts.

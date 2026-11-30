@@ -1,22 +1,13 @@
-import { render, screen, within } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
-import { App } from '@/App'
 import { useAppStore } from '@/store/useAppStore'
-
-function renderAt(path: string) {
-  return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  )
-}
+import { renderApp } from '@/test/renderApp'
 
 describe('Smart Replacement page (main scenario)', () => {
   beforeEach(() => useAppStore.getState().resetDemoData())
 
-  it('shows the recommendation, comparison table and rejected candidates', () => {
-    renderAt('/replacement/sh-09')
+  it('shows the recommendation, comparison table and rejected candidates', async () => {
+    await renderApp('/replacement/sh-09')
 
     const recommendation = screen.getByRole('region', { name: 'Recommendation' })
     expect(within(recommendation).getByText(/Johanna Koskinen/)).toBeInTheDocument()
@@ -31,7 +22,7 @@ describe('Smart Replacement page (main scenario)', () => {
 
   it('assigns the replacement only after the manager confirms', async () => {
     const user = userEvent.setup()
-    renderAt('/replacement/sh-09')
+    await renderApp('/replacement/sh-09')
 
     const recommendation = screen.getByRole('region', { name: 'Recommendation' })
     await user.click(within(recommendation).getByRole('button', { name: /assign replacement/i }))
@@ -50,7 +41,7 @@ describe('Smart Replacement page (main scenario)', () => {
 
   it('lets the manager pick another candidate from the table', async () => {
     const user = userEvent.setup()
-    renderAt('/replacement/sh-09')
+    await renderApp('/replacement/sh-09')
     await user.click(screen.getByRole('button', { name: /Sanna Lehtonen/ }))
     const details = screen.getByRole('region', { name: 'Details for Sanna Lehtonen' })
     expect(
@@ -58,8 +49,8 @@ describe('Smart Replacement page (main scenario)', () => {
     ).toBeInTheDocument()
   })
 
-  it('shows the map with the estimated-journey disclaimer', () => {
-    renderAt('/replacement/sh-09')
+  it('shows the map with the estimated-journey disclaimer', async () => {
+    await renderApp('/replacement/sh-09')
     const map = screen.getByRole('region', { name: 'Map' })
     expect(within(map).getByText(/Johanna Koskinen’s estimated journey/)).toBeInTheDocument()
     expect(within(map).getByText(/not real road routes/)).toBeInTheDocument()

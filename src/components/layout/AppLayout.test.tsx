@@ -25,7 +25,7 @@ describe('navigation', () => {
   it('opens a page when its link is clicked', async () => {
     renderAt('/')
     await userEvent.click(screen.getByRole('link', { name: /Smart Replacement/ }))
-    expect(screen.getByRole('heading', { level: 1, name: 'Smart Replacement' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Smart Replacement' })).toBeInTheDocument()
   })
 
   it('shows a not-found page for unknown routes', () => {

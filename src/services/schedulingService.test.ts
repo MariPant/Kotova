@@ -144,3 +144,40 @@ describe('normalizeShiftStatus', () => {
     expect(normalizeShiftStatus({ ...previous }, previous)).toBe('Needs Replacement')
   })
 })
+
+describe('boundaries (success and failure side by side)', () => {
+  const D = '2026-11-30' // scenario Monday
+  const tikkurila = (start: string, end: string): ShiftDraft => ({
+    ...scenarioShift(),
+    id: undefined,
+    locationId: 'loc-05', // where Mikko works 08:00–11:00 (sh-11)
+    date: D,
+    startTime: start,
+    endTime: end,
+    requiredSkills: [],
+    requiredCertifications: [],
+  })
+  const codes = (draft: ShiftDraft, id: string) => validateAssignment(draft, employee(id), data).map((i) => i.code)
+
+  it('treats shifts that only touch (11:00 end / 11:00 start) as no overlap', () => {
+    expect(codes(tikkurila('11:00', '12:00'), 'emp-02')).not.toContain('OVERLAP')
+    expect(codes(tikkurila('10:30', '12:00'), 'emp-02')).toContain('OVERLAP')
+  })
+
+  it('allows reaching the weekly limit exactly, but not exceeding it', () => {
+    // Elina has 7 h that week; the scenario shift is 5 h.
+    data.employees = data.employees.map((e) => (e.id === 'emp-09' ? { ...e, maxWeeklyHours: 12 } : e))
+    expect(codesFor('emp-09')).not.toContain('MAX_WEEKLY_HOURS') // 7 + 5 = 12
+    data.employees = data.employees.map((e) => (e.id === 'emp-09' ? { ...e, maxWeeklyHours: 11.5 } : e))
+    expect(codesFor('emp-09')).toContain('MAX_WEEKLY_HOURS') // 12 > 11.5
+  })
+
+  it('accepts a candidate once the missing skill or certification is added', () => {
+    data.employees = data.employees.map((e) => (e.id === 'emp-03' ? { ...e, skills: [...e.skills, 'Floor Care'] } : e))
+    expect(codesFor('emp-03')).not.toContain('MISSING_SKILLS')
+    data.employees = data.employees.map((e) =>
+      e.id === 'emp-12' ? { ...e, certifications: [...e.certifications, 'Occupational Safety Card'] } : e,
+    )
+    expect(codesFor('emp-12')).not.toContain('MISSING_CERTIFICATIONS')
+  })
+})

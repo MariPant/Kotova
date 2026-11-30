@@ -6,7 +6,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Kotova Workforce — an independent demo (internship assignment) of a cleaning-operations management app
 inspired by kotova.fi. Not an official Kotova system; all data is fictional. Do not use the real Kotova logo.
-The full brief, brand research and architecture plan live in `docs/`.
+The original brief (`docs/assignment-brief.md`), brand research and architecture plan live in `docs/`;
+`docs/testing.md` maps the brief's 16 required test areas to test files.
 
 The project is built phase by phase (see `docs/phase-1-brand-and-architecture.md`). Stop after each phase for
 the author's review: they must be able to explain every part of the code in an interview, so prefer simple,
@@ -19,6 +20,7 @@ readable code over clever abstractions.
 - `npm run typecheck` — TypeScript only
 - `npm test` — Vitest once; `npm run test:watch` for watch mode
 - Single test file: `npx vitest run src/path/to/file.test.ts`; single test: add `-t "test name"`
+- `npm run test:coverage` — coverage report (generated `components/ui` excluded)
 - `npm run format` / `npm run format:check` — Prettier (single quotes, no semicolons, width 120)
 
 Local Node is 20.11, so Vite is pinned to v6 (Vite 7 needs Node 20.19+). The global npm 10.2.4 crashes with
@@ -40,6 +42,9 @@ Smart Replacement rule: availability, skills, certifications, overlaps, travel f
 are hard eligibility filters with a rejection reason; only eligible candidates are scored. Distances are
 Haversine × road multiplier and must be labelled "estimated" in the UI. A replacement is only applied after
 manager confirmation.
+
+Pages are lazy-loaded (`React.lazy` in `App.tsx`, `Suspense` in `AppLayout`). Tests that render the whole app must
+use `renderApp()` from `src/test/renderApp.tsx`, which waits for the page's `<h1>`.
 
 ## Styling
 

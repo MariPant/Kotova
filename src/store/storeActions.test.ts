@@ -206,3 +206,30 @@ describe('incident actions', () => {
     expect(state().activityLog).toHaveLength(before)
   })
 })
+
+describe('invalid data is never saved', () => {
+  it('rejects an invalid update and keeps the old shift', () => {
+    const { state } = setup()
+    const before = state().shifts.find((s) => s.id === 'sh-11')!
+    const logLength = state().activityLog.length
+    // Anna (emp-01) is on sick leave that Monday.
+    const result = state().updateShift('sh-11', { ...before, employeeId: 'emp-01' })
+    expect(result).toEqual({ ok: false, errors: [expect.stringContaining('Anna Korhonen is absent')] })
+    expect(state().shifts.find((s) => s.id === 'sh-11')).toEqual(before)
+    expect(state().activityLog).toHaveLength(logLength)
+  })
+})
+
+describe('employee actions', () => {
+  it('adds and updates an employee with Activity Log entries', () => {
+    const { state } = setup()
+    const { id: _id, absences: _a, ...input } = state().employees[0]!
+    const added = state().addEmployee({ ...input, fullName: 'Test Person' })
+    expect(state().employees.at(-1)).toMatchObject({ id: added.id, fullName: 'Test Person', absences: [] })
+    expect(state().activityLog[0]).toMatchObject({ action: 'Employee Created', employeeId: added.id })
+
+    state().updateEmployee(added.id, { ...input, fullName: 'Test Person Renamed' })
+    expect(state().employees.find((e) => e.id === added.id)?.fullName).toBe('Test Person Renamed')
+    expect(state().activityLog[0]?.action).toBe('Employee Updated')
+  })
+})
