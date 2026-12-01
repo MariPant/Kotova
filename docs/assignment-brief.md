@@ -1,6 +1,7 @@
 # Assignment brief (original text)
 
 <pasted_content id="9016">
+
 # PROJECT: KOTOVA WORKFORCE — Smart Cleaning Operations Management
 
 ## 1. ROLE AND OBJECTIVE
@@ -77,16 +78,16 @@ Example structure:
 :root {
   --brand-primary: /* extracted Kotova navy */;
   --brand-secondary: /* extracted blue */;
-  --brand-white: #FFFFFF;
+  --brand-white: #ffffff;
 
   --background: /* brand-compatible light background */;
-  --surface: #FFFFFF;
+  --surface: #ffffff;
   --text-primary: /* accessible dark text */;
   --text-secondary: /* muted text */;
 
-  --success: #16A36A;
-  --warning: #E9A23B;
-  --danger: #DC5353;
+  --success: #16a36a;
+  --warning: #e9a23b;
+  --danger: #dc5353;
 }
 ```
 
@@ -605,7 +606,7 @@ Create a professional Smart Replacement interface.
 Display a comparison table:
 
 | Employee | Distance | Travel Cost | Availability | Skills | Customer Familiarity | Score |
-|---|---|---|---|---|---|---|
+| -------- | -------- | ----------- | ------------ | ------ | -------------------- | ----- |
 
 Sorting:
 
@@ -829,57 +830,57 @@ Use a modular architecture.
 Suggested structure:
 
 src/
-  components/
-    layout/
-    dashboard/
-    schedule/
-    employees/
-    locations/
-    incidents/
-    smart-replacement/
-    map/
-    common/
+components/
+layout/
+dashboard/
+schedule/
+employees/
+locations/
+incidents/
+smart-replacement/
+map/
+common/
 
-  pages/
-    DashboardPage.tsx
-    SchedulePage.tsx
-    EmployeesPage.tsx
-    LocationsPage.tsx
-    IncidentsPage.tsx
-    SmartReplacementPage.tsx
-    SettingsPage.tsx
+pages/
+DashboardPage.tsx
+SchedulePage.tsx
+EmployeesPage.tsx
+LocationsPage.tsx
+IncidentsPage.tsx
+SmartReplacementPage.tsx
+SettingsPage.tsx
 
-  services/
-    schedulingService.ts
-    replacementService.ts
-    geographicService.ts
-    incidentService.ts
-    storageService.ts
+services/
+schedulingService.ts
+replacementService.ts
+geographicService.ts
+incidentService.ts
+storageService.ts
 
-  store/
-    useAppStore.ts
+store/
+useAppStore.ts
 
-  data/
-    employees.ts
-    locations.ts
-    shifts.ts
-    incidents.ts
+data/
+employees.ts
+locations.ts
+shifts.ts
+incidents.ts
 
-  types/
-    index.ts
+types/
+index.ts
 
-  utils/
-    distanceUtils.ts
-    scoringUtils.ts
-    dateUtils.ts
+utils/
+distanceUtils.ts
+scoringUtils.ts
+dateUtils.ts
 
-  styles/
-    brand-tokens.css
+styles/
+brand-tokens.css
 
-  hooks/
+hooks/
 
-  App.tsx
-  main.tsx
+App.tsx
+main.tsx
 
 Separate:
 
@@ -1066,4 +1067,4 @@ Start by inspecting the project and Kotova's visual identity. Then implement the
 At the end, provide a concise implementation report including completed features, architecture decisions, test results and known limitations.
 </pasted_content id="9016">
 
- Делаем шаг за шагом что бы я могла контролировать процесс и могла потом обьяснить код на собеседовании
+Делаем шаг за шагом что бы я могла контролировать процесс и могла потом обьяснить код на собеседовании

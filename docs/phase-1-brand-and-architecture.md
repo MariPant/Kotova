@@ -8,6 +8,7 @@
 Source: public homepage `https://kotova.fi/` (inspected 29.11.2026).
 
 Method:
+
 1. Downloaded the page HTML (WordPress + Elementor site).
 2. Read the Elementor **global design tokens** (`--e-global-color-*`,
    `--e-global-typography-*`). These are the colours and fonts the site owner set
@@ -20,16 +21,16 @@ Method:
 
 ## 2. Colours found
 
-| Role on kotova.fi | HEX | Evidence |
-|---|---|---|
-| Primary (navy) — buttons, links, headings | `#000C54` | `--e-global-color-primary`, button `background-color`, 19 uses |
-| Darker navy variant | `#000C45` | `--e-global-color-0b9214d` |
-| Hover blue (button/link hover) | `#213F80` | `--e-global-color-c4e09d9`, `.elementor-button:hover` |
-| Medium blue with purple undertone — heading accents, icons | `#4054B2` | 27 uses, `.elementor-heading-title{color:#4054b2}` |
-| Logo navy | `#1A1D38` | `fill` in `logo-dark.svg` |
-| Light background | `#F7FAFD` | used as section background |
-| Light blue border/tint | `#CCDDEE` | 4 uses |
-| White | `#FFFFFF` | 104 uses (dominant) |
+| Role on kotova.fi                                          | HEX       | Evidence                                                       |
+| ---------------------------------------------------------- | --------- | -------------------------------------------------------------- |
+| Primary (navy) — buttons, links, headings                  | `#000C54` | `--e-global-color-primary`, button `background-color`, 19 uses |
+| Darker navy variant                                        | `#000C45` | `--e-global-color-0b9214d`                                     |
+| Hover blue (button/link hover)                             | `#213F80` | `--e-global-color-c4e09d9`, `.elementor-button:hover`          |
+| Medium blue with purple undertone — heading accents, icons | `#4054B2` | 27 uses, `.elementor-heading-title{color:#4054b2}`             |
+| Logo navy                                                  | `#1A1D38` | `fill` in `logo-dark.svg`                                      |
+| Light background                                           | `#F7FAFD` | used as section background                                     |
+| Light blue border/tint                                     | `#CCDDEE` | 4 uses                                                         |
+| White                                                      | `#FFFFFF` | 104 uses (dominant)                                            |
 
 Ignored on purpose: `#61CE70` (Elementor default "accent" green, not really used by the
 brand — and the brief says to avoid green), `#25D366` (WhatsApp widget), review-widget
@@ -40,18 +41,18 @@ below (text-secondary, status colours) are my own choices.
 
 ### Derived / accessibility adjustments
 
-| Token | HEX | Why |
-|---|---|---|
-| `--text-primary` | `#0F1535` | Near-navy text, high contrast on white |
-| `--text-secondary` | `#5B6178` | The site's grey `#7A7A7A` is only ~4.3:1 on white (fails WCAG AA for small text). This navy-tinted grey is ≈ 6:1 and fits the palette. |
-| `--success` / `--warning` / `--danger` | `#16A36A` / `#E9A23B` / `#DC5353` | Status colours from the brief; used only for status badges, never as brand accents |
+| Token                                  | HEX                               | Why                                                                                                                                    |
+| -------------------------------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `--text-primary`                       | `#0F1535`                         | Near-navy text, high contrast on white                                                                                                 |
+| `--text-secondary`                     | `#5B6178`                         | The site's grey `#7A7A7A` is only ~4.3:1 on white (fails WCAG AA for small text). This navy-tinted grey is ≈ 6:1 and fits the palette. |
+| `--success` / `--warning` / `--danger` | `#16A36A` / `#E9A23B` / `#DC5353` | Status colours from the brief; used only for status badges, never as brand accents                                                     |
 
 ## 3. Typography
 
-| Usage on kotova.fi | Font |
-|---|---|
-| Headings (primary/secondary typography) | **Nunito Sans** |
-| Body text, buttons (text/accent typography) | **Roboto** |
+| Usage on kotova.fi                          | Font            |
+| ------------------------------------------- | --------------- |
+| Headings (primary/secondary typography)     | **Nunito Sans** |
+| Body text, buttons (text/accent typography) | **Roboto**      |
 
 Both are free Google Fonts, so the app can use the same pair.
 
@@ -97,9 +98,9 @@ data/ + storageService      Data layer: demo seed data + LocalStorage adapter.
    travel buffer, weights, max weekly hours are passed into the services, so changing
    them in Settings changes real results.
 4. **Hard rules vs. soft scores.** Availability, skills, certifications, overlaps,
-   travel feasibility and max hours are *eligibility filters* (pass/fail with a
-   reason). Only eligible candidates get a *score* (weighted 35/20/15/15/10/5).
-5. **Honest geography.** Straight-line distance (Haversine) × multiplier = *estimated*
+   travel feasibility and max hours are _eligibility filters_ (pass/fail with a
+   reason). Only eligible candidates get a _score_ (weighted 35/20/15/15/10/5).
+5. **Honest geography.** Straight-line distance (Haversine) × multiplier = _estimated_
    road distance. The UI always labels it "estimated". `geographicService` is the single
    place to plug in a real routing API later.
 6. **Manager confirms every replacement.** The engine only recommends; one store action
@@ -107,14 +108,14 @@ data/ + storageService      Data layer: demo seed data + LocalStorage adapter.
 
 ### Build phases
 
-| Phase | Result you can see |
-|---|---|
-| 2 | Vite + React + TS + Tailwind + shadcn/ui, brand tokens, sidebar layout, empty pages |
-| 3 | Domain types, demo data, LocalStorage, Employees / Locations / Schedule CRUD with validation |
-| 4 | Smart Replacement engine + tests + comparison UI + confirm workflow |
-| 5 | Incidents, deadlines, "start replacement from incident", Activity Log |
-| 6 | Leaflet map connected to Smart Replacement |
-| 7 | Full test suite, type check, production build |
-| 8 | README, Vercel config, final review |
+| Phase | Result you can see                                                                           |
+| ----- | -------------------------------------------------------------------------------------------- |
+| 2     | Vite + React + TS + Tailwind + shadcn/ui, brand tokens, sidebar layout, empty pages          |
+| 3     | Domain types, demo data, LocalStorage, Employees / Locations / Schedule CRUD with validation |
+| 4     | Smart Replacement engine + tests + comparison UI + confirm workflow                          |
+| 5     | Incidents, deadlines, "start replacement from incident", Activity Log                        |
+| 6     | Leaflet map connected to Smart Replacement                                                   |
+| 7     | Full test suite, type check, production build                                                |
+| 8     | README, Vercel config, final review                                                          |
 
 Environment checked: Node 20.11.1, npm 10.2.4 — compatible with Vite 5/6.
