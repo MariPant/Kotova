@@ -10,8 +10,7 @@ The original brief (`docs/assignment-brief.md`), brand research and architecture
 `docs/testing.md` maps the brief's 16 required test areas to test files.
 
 The project is built phase by phase (see `docs/phase-1-brand-and-architecture.md`). Stop after each phase for
-the author's review: they must be able to explain every part of the code in an interview, so prefer simple,
-readable code over clever abstractions.
+the author's review.
 
 ## Commands
 
