@@ -1,7 +1,5 @@
 # Assignment brief (original text)
 
-<pasted_content id="9016">
-
 # PROJECT: KOTOVA WORKFORCE — Smart Cleaning Operations Management
 
 ## 1. ROLE AND OBJECTIVE
@@ -1065,6 +1063,3 @@ Build, test and refine the actual application.
 Start by inspecting the project and Kotova's visual identity. Then implement the application step by step.
 
 At the end, provide a concise implementation report including completed features, architecture decisions, test results and known limitations.
-</pasted_content id="9016">
-
-Делаем шаг за шагом что бы я могла контролировать процесс и могла потом обьяснить код на собеседовании
