@@ -1,5 +1,7 @@
 # Kotova Workforce — Smart Cleaning Operations Management
 
+**Live demo:** https://kotova-seven.vercel.app
+
 > **Independent demo.** Kotova Workforce is an internship / portfolio prototype inspired by the public website of
 > [Kotova](https://kotova.fi/). It is **not** an official Kotova system and is not connected to, endorsed by or
 > integrated with Kotova or any of its systems. All employees, customers, addresses and events are **fictional**.
@@ -29,16 +31,16 @@ the final decision.
 
 ## Main features
 
-| Page                  | What it does                                                                                                                                                                                                 |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Page                        | What it does                                                                                                                                                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Dashboard**         | Key figures, urgent issues, employee availability, today's and upcoming shifts, operations map, weekly workload, estimated travel costs, recent activity.                                                    |
 | **Schedule**          | Day / week / month calendar, filters, create / edit / delete / reassign shifts. Every assignment is validated live; invalid assignments cannot be saved.                                                     |
-| **Employees**         | Cleaners with skills, certificates, weekly availability, home location and weekly limit. Recording an absence marks affected shifts as _Needs Replacement_ and opens incidents automatically.                |
+| **Employees**         | Cleaners with skills, certificates, weekly availability, home location and weekly limit. Recording an absence marks affected shifts as _Needs Replacement_ and opens incidents automatically.              |
 | **Locations**         | Customers and sites with required skills / certificates, regular cleaner, visit history and cleaners familiar with the customer.                                                                             |
-| **Tasks & Incidents** | Priorities, deadlines, overdue highlighting, assigned manager and reassignment, resolve / cancel / reopen, filters and sorting, _Start Smart Replacement_ directly from an incident.                         |
+| **Tasks & Incidents** | Priorities, deadlines, overdue highlighting, assigned manager and reassignment, resolve / cancel / reopen, filters and sorting, _Start Smart Replacement_ directly from an incident.                       |
 | **Smart Replacement** | Eligibility check, ranked candidate comparison, score breakdown, "why recommended" explanations, rejected candidates with reasons, map of the estimated journey, assignment only after manager confirmation. |
 | **Activity Log**      | Automatic audit trail of every change, filterable by text, action, employee, location and date range.                                                                                                        |
-| **Settings**          | Cost per km, road multiplier, average speed, travel buffer, default weekly limit, max matching distance and the scoring weights — all used by the real calculations.                                         |
+| **Settings**          | Cost per km, road multiplier, average speed, travel buffer, default weekly limit, max matching distance and the scoring weights — all used by the real calculations.                                        |
 
 Also: **Reset Demo Data** (top bar), persistence across page refreshes, responsive layout, dates as `DD.MM.YYYY`,
 24-hour times, amounts in EUR.
@@ -93,11 +95,11 @@ not guessed:
 
 | Token            | Value                                 | Use                             |
 | ---------------- | ------------------------------------- | ------------------------------- |
-| Primary navy     | `#000C54`                             | Sidebar, buttons, headings      |
-| Hover blue       | `#213F80`                             | Button / link hover             |
-| Medium blue      | `#4054B2`                             | Accents, icons, selected states |
-| Light background | `#F7FAFD`                             | Page background                 |
-| Light tint       | `#CCDDEE`                             | Borders, tints                  |
+| Primary navy     | `#000C54`                           | Sidebar, buttons, headings      |
+| Hover blue       | `#213F80`                           | Button / link hover             |
+| Medium blue      | `#4054B2`                           | Accents, icons, selected states |
+| Light background | `#F7FAFD`                           | Page background                 |
+| Light tint       | `#CCDDEE`                           | Borders, tints                  |
 | Fonts            | Nunito Sans (headings), Roboto (body) | as on kotova.fi                 |
 
 Status colours (success / warning / danger) and a darker grey for secondary text (for WCAG contrast) were added to
@@ -120,14 +122,14 @@ shown (for example _"Missing required skills: Floor Care."_):
 **Step 2 — scoring (only eligible candidates).** Six component scores from 0 to 100, combined as a weighted average.
 Default weights (editable in Settings):
 
-| Component                   | Weight | Formula                                                                            |
-| --------------------------- | -----: | ---------------------------------------------------------------------------------- |
+| Component                   | Weight | Formula                                                                                |
+| --------------------------- | -----: | -------------------------------------------------------------------------------------- |
 | Geographic proximity        |   35 % | `100 × (1 − estimated km / max distance)`; uses the actual start point (see below) |
-| Customer continuity         |   20 % | regular cleaner 100; previous cleaner `50 + 15 × visits` (max 95); new 0           |
+| Customer continuity         |   20 % | regular cleaner 100; previous cleaner `50 + 15 × visits` (max 95); new 0            |
 | Workload balance            |   15 % | `100 × (1 − hours this week / weekly limit)`                                       |
-| Skill match                 |   15 % | 50 for meeting all required skills + up to 50 for extra relevant skills            |
-| Previous location proximity |   10 % | how close the employee's previous / next shift that day is (0 if no other shift)   |
-| Preferred work area         |    5 % | 100 if the location is in one of the employee's preferred areas, otherwise 0       |
+| Skill match                 |   15 % | 50 for meeting all required skills + up to 50 for extra relevant skills                |
+| Previous location proximity |   10 % | how close the employee's previous / next shift that day is (0 if no other shift)       |
+| Preferred work area         |    5 % | 100 if the location is in one of the employee's preferred areas, otherwise 0           |
 
 Scores are **deterministic** — no randomness. The UI shows each component, its weight and the points it adds; the
 points add up to the total.
@@ -222,7 +224,7 @@ See [`docs/testing.md`](docs/testing.md) for the mapping of requirements to test
 
 ## Deployment
 
-The project is ready for [Vercel](https://vercel.com/). `vercel.json` sets the Vite build (`npm run build`, output
+Deployed on [Vercel](https://vercel.com/): https://kotova-seven.vercel.app `vercel.json` sets the Vite build (`npm run build`, output
 `dist/`) and rewrites all paths to `index.html`, so direct links such as `/replacement/sh-09` work.
 
 1. Push the repository to GitHub (or GitLab / Bitbucket).
