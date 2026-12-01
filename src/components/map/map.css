@@ -1,6 +1,6 @@
 /*
  * Map styling. Leaflet draws markers and lines as SVG paths; the classes below
- * (passed via pathOptions.className) colour them with the brand tokens.
+ * (passed as the `className` prop of each marker/line) colour them with the brand tokens.
  */
 @import 'leaflet/dist/leaflet.css';
 
